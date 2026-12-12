@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHETAN KUMAR - Data Analyst | PORTFOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{max-width:1300px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:1px}
+nav .logo{font-weight:800;font-size:18px} nav .logo span{color:#FF2D2D}
+nav .links{display:flex;gap:26px;color:#aaa}
+nav .avail{border:1px solid #333;padding:8px 14px;border-radius:999px;font-size:12px}
+.hero{max-width:1300px;margin:auto;padding:10px 24px 40px;position:relative;z-index:1}
+.big{font-family:'Anton',sans-serif;font-size:135px;line-height:.9;color:transparent;-webkit-text-stroke:2px #FF2D2D;letter-spacing:2px;text-align:center;position:relative;z-index:0}
+.hero-grid{display:grid;grid-template-columns:1fr 360px 1fr;gap:24px;margin-top:-28px;align-items:start;position:relative;z-index:2}
+.left h3{font-size:13px;letter-spacing:2px;color:#aaa}
+.left .redbox{background:#FF2D2D;color:#fff;display:inline-block;padding:10px 16px;font-weight:800;font-size:26px;margin:8px 0;letter-spacing:1px}
+.left p{color:#aaa;line-height:1.7;font-size:14px;margin-top:12px}
+.left .tags{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.left .tags span{border:1px solid #333;padding:6px 10px;border-radius:999px;font-size:12px}
+/* PHOTO - GLITCH FIX: float animation hataya, ab stable rahegi */
+.center{text-align:center}
+.photo{width:320px;height:380px;background:#1a1a1a;border-radius:18px;margin:auto;overflow:hidden;border:1px solid #2a2a2a;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .fallback{padding:40px 20px;color:#aaa;font-size:14px}
+/* CARDS - GLITCH FIX: hover pe sirf border glow, translate hataya */
+.right .card{border:1px solid #222;background:#111;padding:16px;border-radius:14px;margin-bottom:14px;transition:border-color .3s, box-shadow .3s;cursor:default}
+.right .card:hover{border-color:#FF2D2D;box-shadow:0 10px 30px #FF2D2D33}
+.right .card small{font-size:10px;letter-spacing:1px;color:#FF2D2D}
+.right .card h4{font-size:17px;margin:6px 0}
+.right .card p{font-size:13px;color:#aaa;line-height:1.5}
+.right .card .stack{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.right .card .stack span{font-size:11px;border:1px solid #333;padding:4px 8px;border-radius:999px}
+.reveal{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.section{max-width:1300px;margin:auto;padding:50px 24px}
+.section h2{font-size:36px;margin-bottom:10px}
+.section h2 span{color:#FF2D2D}
+.section > p{color:#aaa;line-height:1.7;max-width:700px}
+.philo{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:20px}
+.philo .box{border:1px solid #222;background:#111;padding:24px;border-radius:16px}
+.philo .box p{color:#aaa;line-height:1.7;font-size:14px;margin-top:10px}
+.philo .mini{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.philo .mini span{border:1px solid #333;padding:8px 12px;border-radius:10px;font-size:12px}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.p-card{border:1px solid #222;background:#111;border-radius:16px;padding:22px;transition:border-color .3s}
+.p-card:hover{border-color:#FF2D2D}
+.p-card span{font-size:11px;background:#FF2D2D;color:#fff;padding:6px 10px;border-radius:999px;font-weight:700}
+.p-card h3{font-size:20px;margin:16px 0 8px}
+.p-card p{font-size:13px;color:#aaa;line-height:1.6}
+.p-card b{color:#FF2D2D;font-size:13px;display:block;margin-top:14px}
+.p-card .insight{background:#0a0a0a;border:1px solid #222;padding:10px;border-radius:10px;margin-top:12px;font-size:12px;color:#ccc}
+.flag{border:1px solid #222;background:#111;border-radius:18px;padding:28px;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.flag h3{font-size:28px} .flag h3 span{color:#FF2D2D}
+.flag p{color:#aaa;line-height:1.7;font-size:14px;margin-top:12px}
+.btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btns button{background:#0a0a0a;border:1px solid #FF2D2D;color:#FF2D2D;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.btns button.active{background:#FF2D2D;color:#fff}
+.flag-right{background:#0a0a0a;border:1px solid #222;border-radius:14px;padding:20px;text-align:center}
+.flag-right h4{font-size:40px;color:#FF2D2D}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.skills span{border:1px solid #333;background:#111;padding:10px 16px;border-radius:999px;font-size:13px}
+.edu{background:#111;border:1px solid #222;border-radius:16px;padding:22px;margin-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer{text-align:center;padding:50px 24px;border-top:1px solid #222;margin-top:20px}
+.footer h2{font-family:'Anton',sans-serif;font-size:52px;letter-spacing:1px}
+.footer a{background:#FF2D2D;color:#fff;padding:14px 26px;border-radius:999px;display:inline-block;font-weight:700;margin-top:16px}
+@media(max-width:900px){.big{font-size:68px}.hero-grid{grid-template-columns:1fr}.photo{width:100%}.philo,.flag,.projects{grid-template-columns:1fr}nav .links{display:none}.footer h2{font-size:36px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CHETAN<span>.</span></div>
+  <div class="links"><a href="#work">Work</a><a href="#about">Background</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <div class="avail">● OPEN TO WORK</div>
+</nav>
+
+<div class="hero">
+  <div class="big">PORTFOLIO</div>
+  <div class="hero-grid">
+    <div class="left">
+      <h3>HELLO I'M</h3>
+      <div class="redbox">CHETAN</div>
+      <p>Data Analyst turning raw data into clear dashboards & decisions. From Excel to Power BI, from database to last pixel.</p>
+      <div class="tags"><span>Data Analyst</span><span>SQL</span><span>Power BI</span><span>Python</span></div>
+      <p style="margin-top:16px;color:#fff"><b>Open To:</b> Data Analyst Intern / Junior Data Analyst • Haryana, India</p>
+    </div>
+    <div class="center">
+      <div class="photo">
+
+
+        <img src="photo.jpg.png" alt="CHETAN" onerror="this.style.display='none';document.getElementById('photo-fallback').style.display='block'">
+        <div id="photo-fallback" class="fallback" style="display:none">Photo yahan aayegi<br>photo.jpg naam se save karo</div>
+      </div>
+      <h4 style="margin-top:14px">CHETAN KUMAR</h4>
+      <p style="font-size:12px;color:#aaa">Data Analyst • Excel • SQL • Power BI • Python</p>
+    </div>
+    <div class="right" id="work">
+      <div class="card"><small>FLAGSHIP PROJECT</small><h4>StockPilot - Inventory Intelligence</h4><p>Stock alerts, supplier tracking & reorder recommendations wala complete system.</p><div class="stack"><span>Python</span><span>Tkinter</span><span>MySQL</span></div></div>
+      <div class="card"><small>POWER BI DASHBOARD</small><h4>Sales Performance Dashboard</h4><p>Revenue, profit & regional performance ke liye interactive management dashboard.</p><div class="stack"><span>Power BI</span><span>DAX</span><span>Excel</span></div></div>
+      <div class="card"><small>SQL ANALYSIS</small><h4>E-Commerce Revenue Analysis</h4><p>JOINs & GROUP BY se orders, customers aur revenue ka deep analysis.</p><div class="stack"><span>SQL</span><span>MySQL</span><span>Excel</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section reveal" id="about">
+  <h2>Background & <span>Philosophy</span></h2>
+  <div class="philo">
+    <div class="box"><h3>🧠 Practical Development</h3><p>Main sirf theory pe nahi, practical kaam pe focus karta hu. Messy data ko clean karna, uska dashboard banana aur usse business decision nikalna — yahi mera kaam hai.</p></div>
+    <div class="box"><h3>⚡ Technical Understanding</h3><p>Excel se leke Python tak, SQL se leke Power BI tak — mujhe pata hai kab kaunsa tool use karna hai.</p><div class="mini"><span>Data Cleaning</span><span>Data Visualisation</span><span>Business Analysis</span><span>Data Storytelling</span></div></div>
+  </div>
+</div>
+
+<div class="section reveal" id="projects">
+  <h2>Selected <span>Work</span></h2>
+  <p>Real projects, real insights. Ye sab maine khud banaye hai.</p>
+  <div class="projects">
+    <div class="p-card"><span>PYTHON • MYSQL</span><h3>01. StockPilot</h3><p>Inventory Intelligence System. Stock alerts, supplier tracking aur reorder recommendations wala desktop app.</p><div class="insight">💡 <b>Insight:</b> 32% dead stock identify kiya, jisse over-ordering band hui.</div><b>View Project →</b></div>
+    <div class="p-card"><span>POWER BI • DAX</span><h3>02. Sales Performance Dashboard</h3><p>Revenue, profit, monthly + regional performance ke liye interactive dashboard.</p><div class="insight">💡 <b>Insight:</b> Top 3 regions se 68% revenue aa raha tha.</div><b>View Project →</b></div>
+    <div class="p-card"><span>EXCEL • PIVOT</span><h3>03. Retail Sales Analysis</h3><p>10,000+ transaction rows ka analysis. Pivot Tables, XLOOKUP aur Charts se top products aur trends.</p><div class="insight">💡 <b>Insight:</b> December me sales 42% up — festive season pattern.</div><b>View Project →</b></div>
+    <div class="p-card"><span>SQL • MYSQL</span><h3>04. E-Commerce Revenue Analysis</h3><p>JOINs, GROUP BY, Window Functions se repeat customers aur AOV nikala.</p><div class="insight">💡 <b>Insight:</b> Repeat customers sirf 18% the par 41% revenue de rahe the.</div><b>View Project →</b></div>
+    <div class="p-card"><span>PYTHON • PANDAS</span><h3>05. Customer Churn Analysis</h3><p>Pandas + Matplotlib se customer retention patterns ka analysis.</p><div class="insight">💡 <b>Insight:</b> 6 mahine se inactive users ka churn rate 3x zyada tha.</div><b>View Project →</b></div>
+    <div class="p-card"><span>POWER BI • EXCEL</span><h3>06. HR Attrition Dashboard</h3><p>Employee attrition ka HR dashboard. Department-wise attrition aur exit reasons.</p><div class="insight">💡 <b>Insight:</b> 0-1 year wale employees me attrition sabse zyada tha.</div><b>View Project →</b></div>
+  </div>
+</div>
+
+<div class="section reveal">
+  <h2>The Stack, <span>In Your Hands</span></h2>
+  <div class="skills"><span>Microsoft Excel</span><span>SQL</span><span>Power BI</span><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>MySQL</span><span>DAX</span><span>VLOOKUP</span><span>XLOOKUP</span><span>Pivot Tables</span><span>Data Cleaning</span><span>Data Visualisation</span></div>
+</div>
+
+<div class="section reveal">
+  <h2>Flagship <span>Projects</span></h2>
+  <div class="flag"><div><h3>StockPilot <span>→</span></h3><p>Flagship inventory intelligence system. Stock alerts, supplier tracking aur reorder recommendations ke saath ek complete desktop app.</p><div class="btns"><button class="active">SCAN</button><button>LOGIN</button><button>SELL</button></div></div><div class="flag-right"><h4>6+</h4><p>Projects Built</p><h4 style="margin-top:20px">4</h4><p>Core Tools - Excel, SQL, Power BI, Python</p><h4 style="margin-top:20px">100%</h4><p>Data-Driven Focus</p></div></div>
+</div>
+
+<div class="section reveal">
+  <h2>Education & <span>Experience</span></h2>
+  <div class="edu"><div><b>Diploma in Computer Science</b><p style="color:#aaa">GIVT Polytechnic, Neemrana, Alwar</p></div><div style="text-align:right"><b style="color:#FF2D2D">2022 - 2025</b><p>Completed</p></div></div>
+  <div class="edu"><div><b>Class 10</b><p style="color:#aaa">Haryana, India</p></div><div><b style="color:#FF2D2D">Completed</b></div></div>
+</div>
+
+<div class="footer" id="contact">
+  <h2>LET'S WORK TOGETHER</h2>
+  <p>I'm available for Intern / Junior Data Analyst roles.</p>
+  <p><b>kumarkrishan65810@gmail.com</b> | +91 9351412734 | Haryana, India</p>
+  <a href="mailto:kumarkrishan65810@gmail.com">Email Me →</a>
+  <p style="margin-top:16px;font-size:12px;color:#777">© 2026 Chetan Kumar</p>
+</div>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') }) },{threshold:0.15});
+reveals.forEach(r=>obs.observe(r));
+document.querySelectorAll('.btns').forEach(group=>{
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{ group.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); })
+  })
+});
+</script>
+</body>
+</html>
