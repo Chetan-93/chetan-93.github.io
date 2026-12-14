@@ -214,12 +214,12 @@ footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line);font-s
 /* EDIT HERE: one object per project. Screenshots go in an /images folder (missing ones hide themselves).
    Add a link only when it works. Point GitHub at each project's own repo. */
 const projects=[
-  {name:"StockPilot: Inventory Intelligence",flagship:true,text:"A desktop app with stock alerts, supplier tracking, reorder recommendations, daily profit and bill printing.",tools:["Python","Tkinter","MySQL"],insight:"Found 32% dead stock, which stopped over-ordering.",num:32,unit:"%",label:"of stock was dead stock",img:"images/project1.jpg",links:[["Live demo","https://chetan-93.github.io/Stockpilot/"],["GitHub","https://github.com/chetan-93/Stockpilot"]]},
- {name:"Sales Performance Dashboard",text:"An interactive management dashboard for revenue, profit, and monthly and regional performance.",tools:["Power BI","DAX","Excel"],insight:"The top 3 regions generated 68% of revenue.",num:68,unit:"%",label:"of revenue from the top 3 regions",img:"images/project2.jpg",links:[["View PDF","Sales-Dashboard.pdf"]]},
- {name:"Retail Sales Analysis",text:"Analysis of 10,000+ transaction rows to find top products and trends.",tools:["Excel","Pivot Tables","XLOOKUP","Charts"],insight:"Sales rose 42% in December, a festive-season pattern.",num:42,unit:"%",label:"sales jump in December",img:"images/project3.jpg",links:[]},
- {name:"E-Commerce Revenue Analysis",text:"Found repeat customers and average order value using JOINs, GROUP BY and window functions.",tools:["SQL","MySQL","Excel"],insight:"Repeat customers were only 18% of buyers but gave 41% of revenue.",num:41,unit:"%",label:"of revenue from 18% repeat customers",img:"images/project4.jpg",links:[]},
- {name:"Customer Churn Analysis",text:"Analysis of customer retention patterns with Pandas and Matplotlib.",tools:["Python","Pandas","Matplotlib"],insight:"Churn was 3x higher for users inactive for 6 months.",num:3,unit:"x",label:"higher churn after 6 months inactive",img:"images/project5.jpg",links:[]},
- {name:"HR Attrition Dashboard",text:"A dashboard of employee attrition by department, with exit reasons.",tools:["Power BI","Excel"],insight:"Attrition was highest among employees with 0-1 year of service.",img:"images/project6.jpg",links:[]}
+ {name:"StockPilot: Inventory Intelligence",flagship:true,text:"A desktop app with stock alerts, supplier tracking, reorder recommendations, daily profit and bill printing.",tools:["Python","Tkinter","MySQL"],insight:"Found 32% dead stock, which stopped over-ordering.",num:32,unit:"%",label:"of stock was dead stock",img:"images/project1.jpg",links:[["Live demo","https://chetan-93.github.io/Stockpilot/"],["GitHub","https://github.com/chetan-93/Stockpilot"]]},
+ {name:"Sales Performance Dashboard",text:"An interactive management dashboard for revenue, profit, and monthly and regional performance.",tools:["Power BI","DAX","Excel"],insight:"The top 3 regions generated 68% of revenue.",num:68,unit:"%",label:"of revenue from the top 3 regions",img:"images/project2.jpg",links:[["View PDF","Sales-Dashboard.pdf"],["GitHub","https://github.com/chetan-93/sales-performance-dashboard"]]},
+ {name:"Retail Sales Analysis",text:"Analysis of 10,000+ transaction rows to find top products and trends.",tools:["Excel","Pivot Tables","XLOOKUP","Charts"],insight:"Sales rose 42% in December, a festive-season pattern.",num:42,unit:"%",label:"sales jump in December",img:"images/project3.jpg",links:[["GitHub","https://github.com/chetan-93/retail-sales-analysis"]]},
+ {name:"E-Commerce Revenue Analysis",text:"Found repeat customers and average order value using JOINs, GROUP BY and window functions.",tools:["SQL","MySQL","Excel"],insight:"Repeat customers were only 18% of buyers but gave 41% of revenue.",num:41,unit:"%",label:"of revenue from 18% repeat customers",img:"images/project4.jpg",links:[["GitHub","https://github.com/chetan-93/ecommerce-revenue-analysis"]]},
+ {name:"Customer Churn Analysis",text:"Analysis of customer retention patterns with Pandas and Matplotlib.",tools:["Python","Pandas","Matplotlib"],insight:"Churn was 3x higher for users inactive for 6 months.",num:3,unit:"x",label:"higher churn after 6 months inactive",img:"images/project5.jpg",links:[["GitHub","https://github.com/chetan-93/customer-churn-analysis"]]},
+ {name:"HR Attrition Dashboard",text:"A dashboard of employee attrition by department, with exit reasons.",tools:["Power BI","Excel"],insight:"Attrition was highest among employees with 0-1 year of service.",img:"images/project6.jpg",links:[["GitHub","https://github.com/chetan-93/hr-attrition-dashboard"]]}
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -266,7 +266,7 @@ let mx=innerWidth*.7,my=innerHeight*.2;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;document.body.style.setProperty('--mx',mx+'px');document.body.style.setProperty('--my',my+'px')});
 const TILT='.card,.stat,.group,.cc,.edu';
 if(!reduce){let cur=null;
- const f=v=>Math.sign(v)*Math.pow(Math.abs(v)*2,3)*9; /* tilt grows toward the edges */
+ const f=v=>Math.sign(v)*Math.pow(Math.abs(v)*2,3)*9;
  document.addEventListener('pointermove',e=>{
   const b=e.target.closest&&e.target.closest(TILT);
   if(cur&&cur!==b){cur.style.transform='';cur=null}
@@ -289,7 +289,6 @@ cv.addEventListener('pointerdown',e=>{drag=true;lx=sx=e.clientX;ly=sy=e.clientY;
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;ang+=dx*.01;vel=dx*.01;tx=Math.max(-.9,Math.min(.9,tx+dy*.008))});
 cv.addEventListener('pointerup',e=>{drag=false;if(Math.hypot(e.clientX-sx,e.clientY-sy)<6)goTo(e)});
 cv.addEventListener('pointercancel',()=>{drag=false});
-/* click a point: rotate the globe so that point comes to the front */
 function goTo(e){const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*S/r.width,my=(e.clientY-r.top)*S/r.height;
  let best=null,bd=1e9;for(const p of lastP){if(p.z<0)continue;const d=Math.hypot(p.X-mx,p.Y-my);if(d<bd){bd=d;best=p}}
  if(!best||bd>S*.12)return;
@@ -299,7 +298,6 @@ function frame(){
  ctx.clearRect(0,0,S,S);
  const R=S*.30,cx=S/2,cy0=S*.55,gy=cy0+R*.86,now0=performance.now(),T=2600,u=reduce?0:(now0%T)/T,h=reduce?0:S*.13*4*u*(1-u),d0=Math.min(u,1-u),sq=reduce?0:(d0<.07?1-d0/.07:0),cy=cy0-h;
  if(u<lastU)landT=now0;lastU=u;
- /* the ring the globe jumps on: back half first, front half after the globe */
  const ring=(a0,a1)=>{ctx.beginPath();ctx.ellipse(cx,gy,R*1.15,R*.2,0,a0,a1);ctx.globalAlpha=.25;ctx.strokeStyle=ACC;ctx.lineWidth=2;ctx.stroke();
   ctx.globalAlpha=.95;ctx.strokeStyle=HI;ctx.lineWidth=3;ctx.setLineDash([22,30]);ctx.lineDashOffset=-ang*260;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1};
  ring(Math.PI,6.2832);
@@ -310,17 +308,14 @@ function frame(){
  ctx.fillStyle=g;ctx.fillRect(0,0,S,S);
  tiltX+=(tx-tiltX)*.05;const ca=Math.cos(ang+ty),sa=Math.sin(ang+ty),cb=Math.cos(tiltX),sb=Math.sin(tiltX);
  const P=pts.map(p=>{let x=p.x*ca+p.z*sa,z=-p.x*sa+p.z*ca,y=p.y*cb-z*sb;z=p.y*sb+z*cb;const k=1/(1.9-z*.5);return{X:cx+x*R*k*1.5,Y:cy+y*R*k*1.5,z,hot:p.hot,o:p}});
- /* links between nearby bright nodes */
  const hot=P.filter(p=>p.hot&&p.z>-.2);ctx.lineWidth=1;
  for(let i=0;i<hot.length;i++)for(let j=i+1;j<hot.length;j++){const d=Math.hypot(hot[i].X-hot[j].X,hot[i].Y-hot[j].Y);if(d<R*.9){ctx.strokeStyle=`rgba(94,234,212,${.5*(1-d/(R*.9))})`;ctx.beginPath();ctx.moveTo(hot[i].X,hot[i].Y);ctx.lineTo(hot[j].X,hot[j].Y);ctx.stroke()}}
  P.sort((a,b)=>a.z-b.z);lastP=P;P.forEach(p=>{const a=.15+.85*(p.z+1)/2;ctx.fillStyle=p.hot?`rgba(94,234,212,${a})`:`rgba(52,211,153,${a})`;ctx.beginPath();ctx.arc(p.X,p.Y,(p.hot?3.2:1.6)*(.6+a*.6),0,6.2832);ctx.fill()});
- /* orbit rings */
  for(let k=0;k<2;k++){ctx.strokeStyle=`rgba(52,211,153,${.35-k*.12})`;ctx.lineWidth=1.2;ctx.beginPath();
   ctx.ellipse(cx,cy,R*(1.35+k*.18),R*(.38+k*.1),(k?-.5:.4)+ang*(k?-.3:.3),0,6.2832);ctx.stroke();
   const t=ang*(k?-2:2.4),ox=Math.cos(t)*R*(1.35+k*.18),oy=Math.sin(t)*R*(.38+k*.1),rot=(k?-.5:.4)+ang*(k?-.3:.3);
   ctx.fillStyle='#5EEAD4';ctx.beginPath();ctx.arc(cx+ox*Math.cos(rot)-oy*Math.sin(rot),cy+ox*Math.sin(rot)+oy*Math.cos(rot),4,0,6.2832);ctx.fill()}
  ctx.restore();ring(0,Math.PI);
- /* marker on the clicked point */
  if(sel){const q=lastP.find(p=>p.o===sel);if(q&&q.z>0){const t=performance.now()/400;ctx.strokeStyle=HI;ctx.fillStyle=HI;ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.X,q.Y,10+3*Math.sin(t),0,6.2832);ctx.stroke();ctx.beginPath();ctx.arc(q.X,q.Y,4,0,6.2832);ctx.fill()}}
  const now=performance.now();
  if(!drag){
@@ -328,15 +323,12 @@ function frame(){
   else if(now>=hold){sel=null;if(!reduce){vel+=(.006-vel)*.03}else{vel*=.9}ang+=vel;tx+=(.35-tx)*.01}}
  requestAnimationFrame(frame)}
 frame();
-/* Contact: copy email + send by email app */
 const MAIL='kumarkrishan65810@gmail.com';
 document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(MAIL);b.textContent='Copied'}catch(_){b.textContent='Press Ctrl+C'}setTimeout(()=>{b.textContent='Copy'},1800)});
 document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();
  const n=document.getElementById('n').value.trim(),em=document.getElementById('e').value.trim(),m=document.getElementById('m').value.trim();
  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\nFrom: '+n+' ('+em+')');
  document.getElementById('smsg').textContent='Opening your email app. Press send there to deliver your message.'});
-
-/* Click any box and it pops a little */
 document.addEventListener('click',e=>{
  const b=e.target.closest('.card,.stat,.group,.cc,.edu,.srows li,.tools li');if(!b)return;
  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
