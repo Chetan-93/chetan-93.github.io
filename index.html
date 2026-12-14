@@ -1,275 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHETAN KUMAR - Data Analyst | PORTFOLIO</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chetan Kumar – Data Analyst</title>
+<meta name="description" content="Chetan Kumar is a data analyst skilled in SQL, Power BI, Python and Excel, looking for intern and junior analyst roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0a0a;color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-nav{max-width:1300px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:1px;position:sticky;top:0;background:#0a0a0a;z-index:100;border-bottom:1px solid #222}
-nav .logo{font-weight:800;font-size:18px} nav .logo span{color:#FF2D2D}
-nav .links{display:flex;gap:10px;color:#aaa}
-nav .links a{padding:8px 14px;border:1px solid transparent;border-radius:999px;transition:.3s}
-nav .links a:hover{color:#fff;border-color:#FF2D2D;transform:translateY(-4px) scale(1.08);box-shadow:0 10px 25px rgba(255,45,45,.4);background:#1a0a0a}
-nav .avail{border:1px solid #333;padding:8px 14px;border-radius:999px;font-size:12px;transition:.3s}
-.resume-nav{background:#FF2D2D;color:#fff!important;padding:9px 16px;border-radius:999px;font-weight:800;animation:pulseBtn 2s infinite}
-@keyframes pulseBtn{0%{box-shadow:0 0 0 0 rgba(255,45,45,.6)}70%{box-shadow:0 0 0 12px rgba(255,45,45,0)}100%{box-shadow:0 0 0 0 rgba(255,45,45,0)}}
-.hero{max-width:1300px;margin:auto;padding:10px 24px 50px;position:relative;z-index:2}
-.big{font-family:'Anton',sans-serif;font-size:128px;line-height:1;color:transparent;-webkit-text-stroke:2px #FF2D2D;letter-spacing:2px;text-align:center;position:relative;z-index:2;margin-bottom:24px;padding-bottom:8px;min-height:140px}
-.big-letter{display:inline-block;transition:transform .8s cubic-bezier(.2,.9,.3,1.2),opacity .8s;will-change:transform}
-.big.scatter .big-letter{transform:translate(var(--tx),var(--ty)) rotate(var(--tr)) scale(.6);opacity:0}
-.big.glow-anim{animation:blinkGlow 1.8s infinite}
-@keyframes blinkGlow{0%,100%{opacity:1;filter:drop-shadow(0 0 12px rgba(255,45,45,.9))}50%{opacity:.65;filter:drop-shadow(0 0 2px rgba(255,45,45,.3))}}
-.slash{position:absolute;top:-20%;left:-30%;width:6px;height:140%;background:linear-gradient(to bottom,transparent,#fff,#FF2D2D,#fff,transparent);box-shadow:0 0 20px 4px rgba(255,255,255,.9),0 0 40px 10px rgba(255,45,45,.8);transform:rotate(20deg);opacity:0;pointer-events:none}
-.slash.active{animation:slashSweep .7s ease forwards}
-@keyframes slashSweep{0%{left:-30%;opacity:0}15%{opacity:1}100%{left:110%;opacity:0}}
-.cut-line{position:absolute;top:50%;left:0;width:100%;height:2px;background:#fff;box-shadow:0 0 15px #fff;opacity:0;pointer-events:none}
-.cut-line.active{animation:cutLine .7s ease forwards}
-@keyframes cutLine{0%{opacity:0;transform:scaleX(0)}30%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
-.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:0;align-items:start;position:relative;z-index:2}
-.left h3{font-size:13px;letter-spacing:2px;color:#aaa}
-.left .redbox{background:#FF2D2D;color:#fff;display:inline-block;padding:10px 16px;font-weight:800;font-size:26px;margin:8px 0;letter-spacing:1px;animation:redPulse 2.5s infinite}
-@keyframes redPulse{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 25px rgba(255,45,45,.8)}}
-.left p{color:#aaa;line-height:1.7;font-size:14px;margin-top:12px}
-.left .tags{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
-.left .tags span{border:1px solid #333;padding:6px 10px;border-radius:999px;font-size:12px}
-.typing{color:#FF2D2D;font-weight:800;font-size:16px;height:22px;margin-top:10px}
-.hero-btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.hero-btns a{padding:12px 20px;border-radius:999px;font-weight:800;font-size:13px}
-.btn-red{background:#FF2D2D;color:#fff}
-.btn-outline{border:1px solid #FF2D2D;color:#FF2D2D}
-.right .card{border:1px solid #222;background:#111;padding:16px;border-radius:14px;margin-bottom:14px;transition:.3s;cursor:default}
-.right .card:hover{border-color:#FF2D2D;box-shadow:0 10px 30px #FF2D2D33;transform:translateY(-5px)}
-.right .card small{font-size:10px;letter-spacing:1px;color:#FF2D2D}
-.right .card h4{font-size:17px;margin:6px 0}
-.right .card p{font-size:13px;color:#aaa;line-height:1.5}
-.right .card .stack{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
-.right .card .stack span{font-size:11px;border:1px solid #333;padding:4px 8px;border-radius:999px}
-.mini-btns{display:flex;gap:8px;margin-top:12px}
-.mini-btns a{flex:1;text-align:center;padding:9px;border-radius:999px;font-size:12px;font-weight:800}
-.reveal{opacity:0;transition:opacity .7s ease}
-.reveal.show{opacity:1!important}
-.section{max-width:1300px;margin:auto;padding:50px 24px;position:relative;z-index:2}
-.section h2{font-size:36px;margin-bottom:10px}
-.section h2 span{color:#FF2D2D}
-.section > p{color:#aaa;line-height:1.7;max-width:700px}
-.philo{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:20px}
-.philo .box{border:1px solid #222;background:#111;padding:24px;border-radius:16px;transition:.3s}
-.philo .box:hover{border-color:#FF2D2D;transform:translateY(-8px) scale(1.02);box-shadow:0 15px 35px rgba(255,45,45,.35)}
-.philo .box p{color:#aaa;line-height:1.7;font-size:14px;margin-top:10px}
-.philo .mini{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-.philo .mini span{border:1px solid #333;padding:8px 12px;border-radius:10px;font-size:12px}
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:26px}
-.p-card{border:1px solid #222;background:#111;border-radius:18px;padding:0;overflow:hidden;transition:.4s;position:relative}
-.p-card:hover{border-color:#FF2D2D;transform:translateY(-8px);box-shadow:0 20px 40px rgba(255,45,45,.25)}
-.p-img{width:100%;height:240px;background:#1a1a1a;overflow:hidden;position:relative;border-bottom:1px solid #222}
-.p-img img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
-.p-card:hover .p-img img{transform:scale(1.06)}
-.p-img .no-img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#555;font-size:13px;text-align:center;padding:20px}
-.p-body{padding:22px}
-.p-card span{font-size:11px;background:#FF2D2D;color:#fff;padding:6px 10px;border-radius:999px;font-weight:700}
-.p-card h3{font-size:22px;margin:16px 0 8px}
-.p-card p{font-size:14px;color:#aaa;line-height:1.6}
-.p-card b{color:#FF2D2D;font-size:13px;display:block;margin-top:14px}
-.p-card .insight{background:#0a0a0a;border:1px solid #222;padding:12px;border-radius:10px;margin-top:12px;font-size:13px;color:#ccc}
-.p-links{display:flex;gap:8px;margin-top:16px}
-.p-links a{flex:1;text-align:center;padding:11px;border-radius:10px;font-size:13px;font-weight:800}
-.flag{border:1px solid #222;background:#111;border-radius:18px;padding:28px;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.flag h3{font-size:28px} .flag h3 span{color:#FF2D2D}
-.flag p{color:#aaa;line-height:1.7;font-size:14px;margin-top:12px}
-.btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.btns button{background:#0a0a0a;border:1px solid #FF2D2D;color:#FF2D2D;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}
-.btns button.active{background:#FF2D2D;color:#fff}
-.flag-right{background:#0a0a0a;border:1px solid #222;border-radius:14px;padding:20px;text-align:center}
-.flag-right h4{font-size:40px;color:#FF2D2D}
-.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.skills span{border:1px solid #333;background:#111;padding:10px 16px;border-radius:999px;font-size:13px;transition:.3s}
-.skills span:hover{background:#FF2D2D;border-color:#FF2D2D;transform:scale(1.08) rotate(-2deg)}
-.edu{background:#111;border:1px solid #222;border-radius:16px;padding:22px;margin-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;transition:.3s}
-.edu:hover{border-color:#FF2D2D;transform:translateX(8px)}
-.footer{text-align:center;padding:60px 24px 40px;border-top:1px solid #222;margin-top:20px;position:relative;z-index:2}
-.footer h2{font-family:'Anton',sans-serif;font-size:52px;letter-spacing:1px;line-height:1.1}
-.footer p{margin-top:12px;color:#aaa}
-.footer .contact-line{color:#fff;font-weight:600;margin-top:8px}
-.footer-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.footer-btns a{padding:13px 24px;border-radius:999px;font-weight:800;font-size:14px;transition:.3s;display:inline-block}
-.footer-btns a:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 12px 30px rgba(255,45,45,.4)}
-.f-red{background:#FF2D2D;color:#fff}
-.f-outline{background:transparent;border:1px solid #FF2D2D;color:#FF2D2D}
-.f-dark{background:#111;border:1px solid #333;color:#fff}
-.f-dark:hover{border-color:#FF2D2D!important}
-.footer small{color:#777;font-size:12px;display:block;margin-top:26px}
-@media(max-width:900px){.big{font-size:68px}.hero-grid{grid-template-columns:1fr}.philo,.flag,.projects{grid-template-columns:1fr}nav .links{display:none}.footer h2{font-size:36px}.p-img{height:200px}}
-#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#cursor-glow{position:fixed;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.22),transparent 70%);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);filter:blur(12px);display:none}
-@media(hover:hover){#cursor-glow{display:block}}
+:root{--bg:#04110D;--bg2:#0A1D17;--ink:#E8FFF7;--muted:#8FB5A8;--line:#18392F;--blue:#10B981;--sky:#34D399;--cyan:#5EEAD4;
+--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px circle at var(--mx,70%) var(--my,20%),rgba(16,185,129,.18),transparent 60%)}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:20}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;position:relative;z-index:2}
+header.top strong{font:800 1.2rem var(--head)}
+nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500;transition:color .2s}
+nav a:hover{color:var(--cyan)}
+main{position:relative;z-index:1}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;min-height:calc(100vh - 80px);padding:24px 0 48px}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);padding:4px 14px;border-radius:99px;font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.7)}100%{box-shadow:0 0 0 12px rgba(94,234,212,0)}}
+h1{font:800 clamp(2.8rem,8vw,5.6rem)/.98 var(--head);margin:22px 0 14px;letter-spacing:-.03em;background:linear-gradient(100deg,#fff 20%,var(--sky) 60%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:600 1.5rem var(--head);color:var(--sky);min-height:2em}
+.caret{display:inline-block;width:3px;height:1.1em;background:var(--cyan);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:30em;color:var(--muted);margin:6px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;font-weight:600;text-decoration:none;border-radius:10px;border:1px solid var(--blue);transition:transform .2s,box-shadow .2s,background .2s}
+.btn.primary{background:var(--blue);color:#022016}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(16,185,129,.45)}
+.ball{position:relative;aspect-ratio:1;width:100%;max-width:480px;margin:0 auto;animation:float 6s ease-in-out infinite}
+.ball canvas{width:100%;height:100%;display:block}
+@keyframes float{50%{transform:translateY(-14px)}}
+.chip{position:absolute;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.85rem;font-weight:600;color:var(--sky);animation:float 5s ease-in-out infinite}
+.chip:nth-of-type(1){top:8%;left:0}.chip:nth-of-type(2){top:46%;right:-2%;animation-delay:-1.5s}.chip:nth-of-type(3){bottom:8%;left:6%;animation-delay:-3s}
+.ball canvas{cursor:grab;touch-action:pan-y}
+.ball canvas:active{cursor:grabbing}
+.chip{pointer-events:none}
+.tgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.group{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .25s,border-color .25s}
+.group:hover{transform:translateY(-6px);border-color:var(--blue)}
+.group h3{font:600 1.15rem var(--head);margin:0 0 4px;color:var(--sky)}
+.group .tools{margin:12px 0 0}
+.ghead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.gico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(16,185,129,.15);color:var(--cyan);font:800 .95rem var(--head);flex:none}
+.group .ghead h3{margin:0}
+.srows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.srows li{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-weight:600;display:flex;align-items:center;gap:10px;transition:border-color .2s,transform .2s}
+.srows li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);flex:none}
+.srows li:hover{border-color:var(--blue);transform:translateX(4px)}
+.cgrid{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:start}
+.clist{display:grid;gap:16px}
+.cc{display:flex;align-items:center;gap:16px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-decoration:none;transition:border-color .25s,transform .25s}
+.cc:hover{border-color:var(--blue);transform:translateY(-3px)}
+.cico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--cyan);font:800 1rem var(--head);flex:none}
+.cc small{display:block;color:var(--muted);font-size:.85rem}
+.cc strong{font:600 1.05rem var(--body);word-break:break-all}
+.copy{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;font:600 .85rem var(--body);cursor:pointer;transition:border-color .2s}
+.copy:hover{border-color:var(--blue)}
+.cform{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:28px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{margin-bottom:16px}
+.cform label{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px}
+.cform input,.cform textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit}
+.cform textarea{min-height:140px;resize:vertical}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.fbot a{color:var(--cyan)}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+.smsg{min-height:1.4em;color:var(--cyan);margin:12px 0 0}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}.frow{grid-template-columns:1fr}}
+.chip:nth-of-type(4){top:20%;right:4%;animation-delay:-2.2s}
+@keyframes pop{0%{scale:1}35%{scale:1.07;box-shadow:0 16px 44px color-mix(in srgb,var(--blue) 45%,transparent)}65%{scale:.98}100%{scale:1}}
+.pop{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.rv.in.ready{transition:transform .2s ease-out,border-color .25s,box-shadow .3s,opacity .3s;transition-delay:0s}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);position:relative;z-index:1}
+.track{display:flex;gap:48px;width:max-content;padding:16px 0;animation:slide 28s linear infinite;font:600 1.15rem var(--head);color:var(--sky)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:80px 0;position:relative;z-index:1}
+h2{font:800 2.2rem/1.15 var(--head);margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 36px;max-width:36em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-6px);border-color:var(--blue)}
+.stat b{display:block;font:800 2.8rem/1 var(--head);color:var(--cyan)}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;transform-style:preserve-3d}
+.card:hover{border-color:var(--blue);box-shadow:0 18px 50px rgba(16,185,129,.25)}
+.card figure{margin:0;aspect-ratio:16/9;background:linear-gradient(135deg,var(--line),var(--bg2));overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover img{transform:scale(1.06)}
+.card .in{padding:20px}
+.card h3{font:600 1.3rem/1.2 var(--head);margin:0 0 8px}
+.flag{display:inline-block;background:var(--cyan);color:#022016;padding:1px 10px;border-radius:99px;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:0;list-style:none}
+.tools li{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.85rem;color:var(--sky)}
+.insight{border-left:3px solid var(--cyan);padding-left:12px;margin:12px 0}
+.insight span{display:block;color:var(--muted);font-size:.85rem}
+.card a.link{font-weight:600;margin-right:16px;color:var(--cyan)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.skills h3{font:600 1.1rem var(--head);margin:0 0 6px;color:var(--sky)}
+.skills p{margin:0;color:var(--muted)}
+.edu{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.contact a.big{font:800 clamp(1.3rem,4vw,2.4rem) var(--head);word-break:break-all;color:var(--cyan)}
+footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line);font-size:.9rem;position:relative;z-index:1}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.load{opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.ball{max-width:340px}nav a{margin-left:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.load{opacity:1;transform:none}.bar i{width:var(--w)!important}}
 </style>
 </head>
 <body>
-<canvas id="particles"></canvas>
-<div id="cursor-glow"></div>
-<nav>
-  <div class="logo">CHETAN<span>.</span></div>
-  <div class="links"><a href="#work">Work</a><a href="#about">Background</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
-  <div style="display:flex;gap:10px;align-items:center"><div class="avail">● OPEN TO WORK</div><a class="resume-nav" href="resume.pdf" download>📄 RESUME</a></div>
-</nav>
-<div class="hero">
-  <div class="big glow-anim" id="bigTitle">PORTFOLIO<div class="slash" id="slash"></div><div class="cut-line" id="cutLine"></div></div>
-  <div class="hero-grid">
-    <div class="left">
-      <h3>HELLO I'M</h3>
-      <div class="redbox">CHETAN</div>
-      <div class="typing" id="typing"></div>
-      <p>Data Analyst turning raw data into clear dashboards and decisions. From Excel to Power BI, from database to the last pixel.</p>
-      <div class="tags"><span>Data Analyst</span><span>SQL</span><span>Power BI</span><span>Python</span></div>
-      <div class="hero-btns"><a class="btn-red" href="#projects">View Work ↓</a><a class="btn-outline" href="resume.pdf" download>📄 Download Resume</a></div>
-      <p style="margin-top:16px;color:#fff"><b>Open To:</b> Data Analyst Intern / Junior Data Analyst • Haryana, India</p>
+<div class="progress" id="progress"></div>
+<div id="glow"></div>
+
+<div class="wrap">
+  <header class="top">
+    <strong>Chetan Kumar</strong>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">Background</a><a href="#contact">Contact</a></nav>
+  </header>
+</div>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="status load"><i class="dot"></i>Open to work: Intern / Junior Data Analyst</span>
+      <h1 class="load" style="--d:.1s">Chetan Kumar</h1>
+      <div class="role load" style="--d:.25s"><span id="typed"></span><span class="caret"></span></div>
+      <p class="lead load" style="--d:.4s">I'm a data analyst in Haryana, India. I clean messy data, build dashboards in Power BI, and turn the results into decisions a business can act on.</p>
+      <div class="btns load" style="--d:.55s">
+        <a class="btn primary" href="resume.pdf">Download resume</a>
+        <a class="btn" href="#projects">See my projects</a>
+      </div>
     </div>
-    <div class="right" id="work">
-      <div class="card"><small>⭐ FLAGSHIP PROJECT</small><h4>StockPilot - Inventory Intelligence</h4><p>Complete system with stock alerts, supplier tracking, reorder recommendations, daily profit and bill print.</p><div class="stack"><span>Python</span><span>Tkinter</span><span>MySQL</span></div><div class="mini-btns"><a style="background:#FF2D2D;color:#fff" href="stockpilot.html" target="_blank">🚀 Live Demo</a><a style="border:1px solid #FF2D2D;color:#FF2D2D" href="https://github.com/chetan-93" target="_blank">GitHub ↗</a></div></div>
-      <div class="card"><small>POWER BI DASHBOARD</small><h4>Sales Performance Dashboard</h4><p>Interactive management dashboard for revenue, profit and regional performance.</p><div class="stack"><span>Power BI</span><span>DAX</span><span>Excel</span></div><div class="mini-btns"><a style="background:#FF2D2D;color:#fff" href="Sales-Dashboard.pdf" download>Download PDF ↓</a><a style="border:1px solid #FF2D2D;color:#FF2D2D" href="Sales-Dashboard.pdf" target="_blank">View PDF</a></div></div>
-      <div class="card"><small>SQL ANALYSIS</small><h4>E-Commerce Revenue Analysis</h4><p>Deep analysis of orders, customers and revenue using JOINs and GROUP BY.</p><div class="stack"><span>SQL</span><span>MySQL</span><span>Excel</span></div></div>
+    <div class="ball load" style="--d:.3s" id="ball">
+      <canvas id="globe" aria-label="Rotating globe made of green" role="img"></canvas>
+      <span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">Python</span><span class="chip">Excel</span>
     </div>
   </div>
 </div>
-<div class="section reveal" id="about">
-  <h2>Background & <span>Philosophy</span></h2>
-  <div class="philo">
-    <div class="box"><h3>🧠 Practical Development</h3><p>I focus on practical work, not just theory. Cleaning messy data, building its dashboard, and extracting business decisions from it — that is my work.</p></div>
-    <div class="box"><h3>⚡ Technical Understanding</h3><p>From Excel to Python, from SQL to Power BI — I know which tool to use and when.</p><div class="mini"><span>Data Cleaning</span><span>Data Visualisation</span><span>Business Analysis</span><span>Data Storytelling</span></div></div>
-  </div>
-</div>
-<div class="section reveal" id="projects">
-  <h2>Selected <span>Work</span></h2>
-  <p>Real projects, real insights. I built all of these myself.</p>
-  <div class="projects">
-    <div class="p-card">
-      <div class="p-img"><img src="project1.jpg" onerror="this.style.display='none'"><div class="no-img">Add project1.jpg<br>StockPilot Screenshot</div></div>
-      <div class="p-body"><span>PYTHON • MYSQL</span><h3>01. StockPilot</h3><p>Inventory Intelligence System. Stock alerts, supplier tracking and reorder recommendations in one desktop app.</p><div class="insight">💡 <b>Insight:</b> Identified 32% dead stock, which stopped over-ordering.</div><div class="p-links"><a style="background:#FF2D2D;color:#fff" href="stockpilot.html" target="_blank">Live Demo →</a><a style="border:1px solid #FF2D2D;color:#FF2D2D" href="https://github.com/chetan-93" target="_blank">GitHub</a></div></div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<div class="wrap">
+  <section id="results">
+    <h2 class="rv">What my analysis found</h2>
+    <p class="sub rv">Numbers from my own projects.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section id="projects">
+    <h2 class="rv">Projects</h2>
+    <p class="sub rv">Six projects I built myself, with the tools I used and the result I found.</p>
+    <div class="grid" id="cases"></div>
+  </section>
+
+  <section id="skills">
+    <h2 class="rv">Technical Skills</h2>
+    <p class="sub rv">The tools I use, grouped by type.</p>
+    <div class="tgroups">
+      <div class="group rv" style="--d:0.0s"><div class="ghead"><span class="gico" aria-hidden="true">&lt;/&gt;</span><h3>Programming</h3></div><ul class="srows"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Tkinter</li><li>SQLite &amp; REST APIs</li></ul></div>
+      <div class="group rv" style="--d:0.1s"><div class="ghead"><span class="gico" aria-hidden="true">◔</span><h3>Data Analytics</h3></div><ul class="srows"><li>MS Excel</li><li>Pivot Tables &amp; XLOOKUP</li><li>SQL (MySQL)</li><li>Power BI</li><li>DAX &amp; Power Query</li><li>Data Cleaning &amp; EDA</li></ul></div>
+      <div class="group rv" style="--d:0.2s"><div class="ghead"><span class="gico" aria-hidden="true">⚒</span><h3>Development Tools</h3></div><ul class="srows"><li>VS Code</li><li>Jupyter Notebook</li><li>Anaconda</li><li>Git &amp; GitHub</li></ul></div>
+      <div class="group rv" style="--d:0.30000000000000004s"><div class="ghead"><span class="gico" aria-hidden="true">⚡</span><h3>APIs &amp; Automation</h3></div><ul class="srows"><li>FFmpeg</li><li>YouTube Data API</li><li>Web Scraping</li><li>Data Processing</li><li>File Handling</li></ul></div>
     </div>
-    <div class="p-card">
-      <div class="p-img"><img src="project2.jpg" onerror="this.style.display='none'"><div class="no-img">Add project2.jpg<br>Sales Dashboard Screenshot</div></div>
-      <div class="p-body"><span>POWER BI • DAX</span><h3>02. Sales Performance Dashboard</h3><p>Interactive dashboard for revenue, profit, monthly and regional performance.</p><div class="insight">💡 <b>Insight:</b> Top 3 regions were generating 68% of revenue.</div><div class="p-links"><a style="background:#FF2D2D;color:#fff" href="Sales-Dashboard.pdf" download>Download PDF ↓</a><a style="border:1px solid #FF2D2D;color:#FF2D2D" href="Sales-Dashboard.pdf" target="_blank">View PDF</a></div></div>
+  </section>
+
+  <section id="about">
+    <h2 class="rv">Background</h2>
+    <p class="sub rv">I focus on practical work: take messy data, clean it, build a dashboard from it, and say what the business should do next.</p>
+    <div class="edu rv"><div><strong>Diploma in Computer Science</strong><br>Govt. Polytechnic, Neemrana, Alwar</div><div>2022 – 2025</div></div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="rv">Contact me</h2>
+    <p class="sub rv">I'm looking for Data Analyst Intern and Junior Data Analyst roles. Send me a message or email me directly.</p>
+    <div class="cgrid">
+      <div class="clist">
+        <div class="cc rv"><span class="cico" aria-hidden="true">✉</span><div><small>Email</small><strong>kumarkrishan65810@gmail.com</strong></div><button class="copy" id="copy" type="button">Copy</button></div>
+        <a class="cc rv" href="https://www.linkedin.com/in/chetan-kumar"><span class="cico" aria-hidden="true">in</span><div><small>LinkedIn</small><strong>linkedin.com/in/chetan-kumar</strong></div></a>
+        <a class="cc rv" href="https://github.com/chetan-93"><span class="cico" aria-hidden="true">GH</span><div><small>GitHub</small><strong>github.com/chetan-93</strong></div></a>
+        <div class="cc rv"><span class="cico" aria-hidden="true">◎</span><div><small>Location</small><strong>Haryana, India</strong></div></div>
+      </div>
+      <form class="cform rv" id="cform">
+        <div class="frow">
+          <div class="fld"><label for="n">Your name</label><input id="n" required placeholder="Your name"></div>
+          <div class="fld"><label for="e">Your email</label><input id="e" type="email" required placeholder="you@company.com"></div>
+        </div>
+        <div class="fld"><label for="m">Message</label><textarea id="m" required placeholder="Write your message here..."></textarea></div>
+        <div class="fbot"><button class="btn primary" type="submit">Send message</button><span>Or email directly at <a href="mailto:kumarkrishan65810@gmail.com">kumarkrishan65810@gmail.com</a></span></div>
+        <p class="smsg" id="smsg" role="status"></p>
+      </form>
     </div>
-    <div class="p-card">
-      <div class="p-img"><img src="project3.jpg" onerror="this.style.display='none'"><div class="no-img">Add project3.jpg<br>Retail Analysis Screenshot</div></div>
-      <div class="p-body"><span>EXCEL • PIVOT</span><h3>03. Retail Sales Analysis</h3><p>Analysis of 10,000+ transaction rows. Top products and trends using Pivot Tables, XLOOKUP and Charts.</p><div class="insight">💡 <b>Insight:</b> Sales up 42% in December — festive season pattern.</div><b>View Project →</b></div>
-    </div>
-    <div class="p-card">
-      <div class="p-img"><img src="project4.jpg" onerror="this.style.display='none'"><div class="no-img">Add project4.jpg<br>E-Commerce Analysis Screenshot</div></div>
-      <div class="p-body"><span>SQL • MYSQL</span><h3>04. E-Commerce Revenue Analysis</h3><p>Found repeat customers and AOV using JOINs, GROUP BY and Window Functions.</p><div class="insight">💡 <b>Insight:</b> Repeat customers were only 18% but gave 41% revenue.</div><b>View Project →</b></div>
-    </div>
-    <div class="p-card">
-      <div class="p-img"><img src="project5.jpg" onerror="this.style.display='none'"><div class="no-img">Add project5.jpg<br>Churn Analysis Screenshot</div></div>
-      <div class="p-body"><span>PYTHON • PANDAS</span><h3>05. Customer Churn Analysis</h3><p>Analysis of customer retention patterns using Pandas and Matplotlib.</p><div class="insight">💡 <b>Insight:</b> Churn rate was 3x higher for users inactive for 6 months.</div><b>View Project →</b></div>
-    </div>
-    <div class="p-card">
-      <div class="p-img"><img src="project6.jpg" onerror="this.style.display='none'"><div class="no-img">Add project6.jpg<br>HR Dashboard Screenshot</div></div>
-      <div class="p-body"><span>POWER BI • EXCEL</span><h3>06. HR Attrition Dashboard</h3><p>HR dashboard for employee attrition. Department-wise attrition and exit reasons.</p><div class="insight">💡 <b>Insight:</b> Attrition was highest in 0-1 year employees.</div><b>View Project →</b></div>
-    </div>
-  </div>
+  </section>
 </div>
-<div class="section reveal">
-  <h2>The Stack, <span>In Your Hands</span></h2>
-  <div class="skills"><span>Microsoft Excel</span><span>SQL</span><span>Power BI</span><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>MySQL</span><span>DAX</span><span>VLOOKUP</span><span>XLOOKUP</span><span>Pivot Tables</span><span>Data Cleaning</span><span>Data Visualisation</span></div>
-</div>
-<div class="section reveal">
-  <h2>Flagship <span>Projects</span></h2>
-  <div class="flag"><div><h3>StockPilot <span>→</span></h3><p>Flagship inventory intelligence system. A complete desktop app with stock alerts, supplier tracking and reorder recommendations.</p><div class="btns"><button class="active">SCAN</button><button>LOGIN</button><button>SELL</button></div></div><div class="flag-right"><h4>6+</h4><p>Projects Built</p><h4 style="margin-top:20px">4</h4><p>Core Tools - Excel, SQL, Power BI, Python</p><h4 style="margin-top:20px">100%</h4><p>Data-Driven Focus</p></div></div>
-</div>
-<div class="section reveal">
-  <h2>Education & <span>Experience</span></h2>
-  <div class="edu"><div><b>Diploma in Computer Science</b><p style="color:#aaa">GOVT Polytechnic, Neemrana, Alwar</p></div><div style="text-align:right"><b style="color:#FF2D2D">2022 - 2025</b><p>Completed</p></div></div>
-  <div class="edu"><div><b>Class 10</b><p style="color:#aaa">Haryana, India</p></div><div><b style="color:#FF2D2D">Completed</b></div></div>
-</div>
-<div class="footer" id="contact">
-  <h2>LET'S WORK TOGETHER</h2>
-  <p>I'm available for Intern / Junior Data Analyst roles.</p>
-  <p class="contact-line">kumarkrishan65810@gmail.com &nbsp;|&nbsp; +91 9351412734 &nbsp;|&nbsp; Haryana, India</p>
-  <div class="footer-btns">
-    <a class="f-red" href="mailto:kumarkrishan65810@gmail.com">Email Me →</a>
-    <a class="f-dark" href="https://github.com/chetan-93" target="_blank">GitHub ↗</a>
-    <a class="f-dark" href="https://www.linkedin.com/in/chetan-kumar" target="_blank">LinkedIn ↗</a>
-    <a class="f-outline" href="resume.pdf" download>📄 Download Resume</a>
-  </div>
-  <small>© 2026 Chetan Kumar • Built with data & dedication</small>
-</div>
+</main>
+<div class="wrap"><footer>© 2026 Chetan Kumar</footer></div>
+
 <script>
-const reveals = document.querySelectorAll('.reveal');
-const obs = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') }) },{threshold:0.15});
-reveals.forEach(r=>obs.observe(r));
-document.querySelectorAll('.btns').forEach(group=>{
-  group.querySelectorAll('button').forEach(btn=>{
-    btn.addEventListener('click',()=>{ group.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); })
-  })
-});
-const words=["Data Analyst","SQL • Power BI • Python","StockPilot Builder","Problem Solver"];
-let wi=0,wj=0,del=false;
-function type(){let w=words[wi];let el=document.getElementById("typing");el.textContent="> "+w.substring(0,wj);if(!del){wj++;if(wj>w.length){del=true;setTimeout(type,1300);return;}}else{wj--;if(wj===0){del=false;wi=(wi+1)%words.length;}}setTimeout(type,del?40:90);}
-type();
-const glow=document.getElementById('cursor-glow');
-document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
-const canvas=document.getElementById('particles');
-const ctx=canvas.getContext('2d');
-function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
-resize(); window.addEventListener('resize',resize);
-let parts=[];
-for(let i=0;i<80;i++){parts.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+0.5,dx:(Math.random()-0.5)*0.6,dy:(Math.random()-0.5)*0.6})}
-function draw(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  parts.forEach(p=>{
-    p.x+=p.dx;p.y+=p.dy;
-    if(p.x<0||p.x>canvas.width)p.dx*=-1;
-    if(p.y<0||p.y>canvas.height)p.dy*=-1;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle='rgba(168,85,247,0.9)';ctx.fill();
-  });
-  requestAnimationFrame(draw);
-}
-draw();
-// --- TALWAR CUT + SCATTER + ASSEMBLE ---
-const bigTitle=document.getElementById('bigTitle');
-const slashEl=document.getElementById('slash');
-const cutLineEl=document.getElementById('cutLine');
-let letters=[];
-(function splitLetters(){
-  let textNode=null;
-  for(let n of bigTitle.childNodes){ if(n.nodeType===3 && n.textContent.trim()){ textNode=n; break; } }
-  if(!textNode) return;
-  let text=textNode.textContent;
-  textNode.remove();
-  let frag=document.createDocumentFragment();
-  text.split('').forEach(ch=>{
-    let s=document.createElement('span');
-    s.className='big-letter';
-    s.textContent=ch;
-    frag.appendChild(s);
-    letters.push(s);
-  });
-  bigTitle.insertBefore(frag, slashEl);
-})();
-function swordCut(){
-  slashEl.classList.remove('active'); cutLineEl.classList.remove('active');
-  void slashEl.offsetWidth; void cutLineEl.offsetWidth;
-  slashEl.classList.add('active'); cutLineEl.classList.add('active');
-  setTimeout(()=>{
-    letters.forEach(l=>{
-      let tx=(Math.random()-0.5)*280;
-      let ty=(Math.random()-0.5)*180;
-      let tr=(Math.random()-0.5)*260;
-      l.style.setProperty('--tx',tx+'px');
-      l.style.setProperty('--ty',ty+'px');
-      l.style.setProperty('--tr',tr+'deg');
-    });
-    bigTitle.classList.add('scatter');
-    setTimeout(()=>{ bigTitle.classList.remove('scatter'); }, 1000);
-  }, 350);
-}
-setTimeout(swordCut, 1200);
-setInterval(swordCut, 4000);
+/* EDIT HERE: one object per project. Screenshots go in an /images folder (missing ones hide themselves).
+   Add a link only when it works. Point GitHub at each project's own repo. */
+const projects=[
+ {name:"StockPilot: Inventory Intelligence",flagship:true,text:"A desktop app with stock alerts, supplier tracking, reorder recommendations, daily profit and bill printing.",tools:["Python","Tkinter","MySQL"],insight:"Found 32% dead stock, which stopped over-ordering.",num:32,unit:"%",label:"of stock was dead stock",img:"images/project1.jpg",links:[["Live demo","stockpilot.html"],["GitHub","https://github.com/chetan-93"]]},
+ {name:"Sales Performance Dashboard",text:"An interactive management dashboard for revenue, profit, and monthly and regional performance.",tools:["Power BI","DAX","Excel"],insight:"The top 3 regions generated 68% of revenue.",num:68,unit:"%",label:"of revenue from the top 3 regions",img:"images/project2.jpg",links:[["View PDF","Sales-Dashboard.pdf"]]},
+ {name:"Retail Sales Analysis",text:"Analysis of 10,000+ transaction rows to find top products and trends.",tools:["Excel","Pivot Tables","XLOOKUP","Charts"],insight:"Sales rose 42% in December, a festive-season pattern.",num:42,unit:"%",label:"sales jump in December",img:"images/project3.jpg",links:[]},
+ {name:"E-Commerce Revenue Analysis",text:"Found repeat customers and average order value using JOINs, GROUP BY and window functions.",tools:["SQL","MySQL","Excel"],insight:"Repeat customers were only 18% of buyers but gave 41% of revenue.",num:41,unit:"%",label:"of revenue from 18% repeat customers",img:"images/project4.jpg",links:[]},
+ {name:"Customer Churn Analysis",text:"Analysis of customer retention patterns with Pandas and Matplotlib.",tools:["Python","Pandas","Matplotlib"],insight:"Churn was 3x higher for users inactive for 6 months.",num:3,unit:"x",label:"higher churn after 6 months inactive",img:"images/project5.jpg",links:[]},
+ {name:"HR Attrition Dashboard",text:"A dashboard of employee attrition by department, with exit reasons.",tools:["Power BI","Excel"],insight:"Attrition was highest among employees with 0-1 year of service.",img:"images/project6.jpg",links:[]}
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.getElementById('stats').innerHTML=projects.filter(p=>p.num).map((p,i)=>`
+ <div class="stat rv" style="--d:${i*.08}s"><b><span class="count" data-to="${p.num}">0</span>${p.unit}</b>${esc(p.label)}
+ <div class="bar"><i style="--w:${p.unit==='x'?Math.min(p.num*20,100):p.num}%" data-w="${p.unit==='x'?Math.min(p.num*20,100):p.num}"></i></div></div>`).join('');
+
+document.getElementById('cases').innerHTML=projects.map((p,i)=>`
+ <article class="card rv" style="--d:${(i%3)*.1}s">
+  <figure><img src="${p.img}" alt="Screenshot of ${esc(p.name)}" loading="lazy" onerror="this.remove()"></figure>
+  <div class="in">${p.flagship?'<span class="flag">Flagship project</span>':''}
+   <h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>
+   <ul class="tools">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+   <div class="insight"><span>Result</span>${esc(p.insight)}</div>
+   <div>${p.links.map(l=>`<a class="link" href="${l[1]}">${esc(l[0])}</a>`).join('')}</div></div>
+ </article>`).join('');
+
+const sk=["SQL","Power BI","Python","Excel","DAX","Power Query","Pandas","NumPy","MySQL","Pivot Tables","Jupyter","Git & GitHub","Data Cleaning","Data Visualisation"];
+document.getElementById('track').innerHTML=[...sk,...sk].map(s=>`<span>${s}</span>`).join('');
+
+/* Typing role */
+const roles=["Data Analyst","SQL and Power BI","Dashboard Builder","Data Storyteller"];
+const typed=document.getElementById('typed');
+if(reduce){typed.textContent=roles[0]}else{let r=0,c=0,del=false;(function tick(){
+ const w=roles[r];typed.textContent=w.slice(0,c);
+ if(!del&&c===w.length){del=true;return setTimeout(tick,1400)}
+ if(del&&c===0){del=false;r=(r+1)%roles.length}
+ c+=del?-1:1;setTimeout(tick,del?40:80)})()}
+
+/* Scroll reveal, count-up, bars */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+ const el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>el.classList.add('ready'),1500);
+ el.querySelectorAll('.count').forEach(n=>{const to=+n.dataset.to;if(reduce){n.textContent=to;return}
+  const t0=performance.now();(function f(t){const k=Math.min((t-t0)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)});
+ el.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* Scroll progress, cursor glow, card tilt */
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{prog.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+let mx=innerWidth*.7,my=innerHeight*.2;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;document.body.style.setProperty('--mx',mx+'px');document.body.style.setProperty('--my',my+'px')});
+const TILT='.card,.stat,.group,.cc,.edu';
+if(!reduce){let cur=null;
+ const f=v=>Math.sign(v)*Math.pow(Math.abs(v)*2,3)*9; /* tilt grows toward the edges */
+ document.addEventListener('pointermove',e=>{
+  const b=e.target.closest&&e.target.closest(TILT);
+  if(cur&&cur!==b){cur.style.transform='';cur=null}
+  if(!b)return;cur=b;
+  const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  b.style.transform=`perspective(800px) rotateX(${-f(y)}deg) rotateY(${f(x)}deg) translateY(-4px)`});
+ document.documentElement.addEventListener('pointerleave',()=>{if(cur){cur.style.transform='';cur=null}})}
+
+/* Rotating blue data globe (canvas, no libraries) */
+const cv=document.getElementById('globe'),ctx=cv.getContext('2d');
+let S=0,dpr=1;
+function size(){dpr=Math.min(devicePixelRatio||1,2);S=cv.clientWidth;cv.width=cv.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+const N=520,pts=[];
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;pts.push({x:Math.cos(a)*r,y,z:Math.sin(a)*r,hot:i%37===0})}
+let ang=0,tiltX=.35,tx=.35,ty=0;
+let lastU=0,landT=-9999,vel=.006,drag=false,lx=0,ly=0,sx=0,sy=0,target=null,ttilt=0,hold=0,sel=null,lastP=[];
+const CS=getComputedStyle(document.documentElement),ACC=CS.getPropertyValue('--blue').trim(),HI=CS.getPropertyValue('--cyan').trim();
+cv.addEventListener('pointerdown',e=>{drag=true;lx=sx=e.clientX;ly=sy=e.clientY;vel=0;target=null;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;ang+=dx*.01;vel=dx*.01;tx=Math.max(-.9,Math.min(.9,tx+dy*.008))});
+cv.addEventListener('pointerup',e=>{drag=false;if(Math.hypot(e.clientX-sx,e.clientY-sy)<6)goTo(e)});
+cv.addEventListener('pointercancel',()=>{drag=false});
+/* click a point: rotate the globe so that point comes to the front */
+function goTo(e){const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*S/r.width,my=(e.clientY-r.top)*S/r.height;
+ let best=null,bd=1e9;for(const p of lastP){if(p.z<0)continue;const d=Math.hypot(p.X-mx,p.Y-my);if(d<bd){bd=d;best=p}}
+ if(!best||bd>S*.12)return;
+ const o=best.o,rr=Math.hypot(o.x,o.z);let d=Math.atan2(-o.x,o.z)-ang;d=Math.atan2(Math.sin(d),Math.cos(d));
+ target=ang+d;ttilt=Math.max(-1.1,Math.min(1.1,Math.atan2(o.y,rr)));sel=o}
+function frame(){
+ ctx.clearRect(0,0,S,S);
+ const R=S*.30,cx=S/2,cy0=S*.55,gy=cy0+R*.86,now0=performance.now(),T=2600,u=reduce?0:(now0%T)/T,h=reduce?0:S*.13*4*u*(1-u),d0=Math.min(u,1-u),sq=reduce?0:(d0<.07?1-d0/.07:0),cy=cy0-h;
+ if(u<lastU)landT=now0;lastU=u;
+ /* the ring the globe jumps on: back half first, front half after the globe */
+ const ring=(a0,a1)=>{ctx.beginPath();ctx.ellipse(cx,gy,R*1.15,R*.2,0,a0,a1);ctx.globalAlpha=.25;ctx.strokeStyle=ACC;ctx.lineWidth=2;ctx.stroke();
+  ctx.globalAlpha=.95;ctx.strokeStyle=HI;ctx.lineWidth=3;ctx.setLineDash([22,30]);ctx.lineDashOffset=-ang*260;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1};
+ ring(Math.PI,6.2832);
+ const rt=(now0-landT)/700;
+ if(rt>=0&&rt<1){ctx.beginPath();ctx.ellipse(cx,gy,R*(.5+rt*.9),R*(.1+rt*.2),0,0,6.2832);ctx.globalAlpha=.6*(1-rt);ctx.strokeStyle=HI;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1}
+ ctx.save();ctx.translate(cx,gy);ctx.scale(1+.1*sq,1-.14*sq);ctx.translate(-cx,-gy);
+ const g=ctx.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.5);g.addColorStop(0,'rgba(16,185,129,.35)');g.addColorStop(1,'rgba(16,185,129,0)');
+ ctx.fillStyle=g;ctx.fillRect(0,0,S,S);
+ tiltX+=(tx-tiltX)*.05;const ca=Math.cos(ang+ty),sa=Math.sin(ang+ty),cb=Math.cos(tiltX),sb=Math.sin(tiltX);
+ const P=pts.map(p=>{let x=p.x*ca+p.z*sa,z=-p.x*sa+p.z*ca,y=p.y*cb-z*sb;z=p.y*sb+z*cb;const k=1/(1.9-z*.5);return{X:cx+x*R*k*1.5,Y:cy+y*R*k*1.5,z,hot:p.hot,o:p}});
+ /* links between nearby bright nodes */
+ const hot=P.filter(p=>p.hot&&p.z>-.2);ctx.lineWidth=1;
+ for(let i=0;i<hot.length;i++)for(let j=i+1;j<hot.length;j++){const d=Math.hypot(hot[i].X-hot[j].X,hot[i].Y-hot[j].Y);if(d<R*.9){ctx.strokeStyle=`rgba(94,234,212,${.5*(1-d/(R*.9))})`;ctx.beginPath();ctx.moveTo(hot[i].X,hot[i].Y);ctx.lineTo(hot[j].X,hot[j].Y);ctx.stroke()}}
+ P.sort((a,b)=>a.z-b.z);lastP=P;P.forEach(p=>{const a=.15+.85*(p.z+1)/2;ctx.fillStyle=p.hot?`rgba(94,234,212,${a})`:`rgba(52,211,153,${a})`;ctx.beginPath();ctx.arc(p.X,p.Y,(p.hot?3.2:1.6)*(.6+a*.6),0,6.2832);ctx.fill()});
+ /* orbit rings */
+ for(let k=0;k<2;k++){ctx.strokeStyle=`rgba(52,211,153,${.35-k*.12})`;ctx.lineWidth=1.2;ctx.beginPath();
+  ctx.ellipse(cx,cy,R*(1.35+k*.18),R*(.38+k*.1),(k?-.5:.4)+ang*(k?-.3:.3),0,6.2832);ctx.stroke();
+  const t=ang*(k?-2:2.4),ox=Math.cos(t)*R*(1.35+k*.18),oy=Math.sin(t)*R*(.38+k*.1),rot=(k?-.5:.4)+ang*(k?-.3:.3);
+  ctx.fillStyle='#5EEAD4';ctx.beginPath();ctx.arc(cx+ox*Math.cos(rot)-oy*Math.sin(rot),cy+ox*Math.sin(rot)+oy*Math.cos(rot),4,0,6.2832);ctx.fill()}
+ ctx.restore();ring(0,Math.PI);
+ /* marker on the clicked point */
+ if(sel){const q=lastP.find(p=>p.o===sel);if(q&&q.z>0){const t=performance.now()/400;ctx.strokeStyle=HI;ctx.fillStyle=HI;ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.X,q.Y,10+3*Math.sin(t),0,6.2832);ctx.stroke();ctx.beginPath();ctx.arc(q.X,q.Y,4,0,6.2832);ctx.fill()}}
+ const now=performance.now();
+ if(!drag){
+  if(target!==null){ang+=(target-ang)*.09;tx=ttilt;vel=0;if(Math.abs(target-ang)<.003){target=null;hold=now+2600}}
+  else if(now>=hold){sel=null;if(!reduce){vel+=(.006-vel)*.03}else{vel*=.9}ang+=vel;tx+=(.35-tx)*.01}}
+ requestAnimationFrame(frame)}
+frame();
+/* Contact: copy email + send by email app */
+const MAIL='kumarkrishan65810@gmail.com';
+document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(MAIL);b.textContent='Copied'}catch(_){b.textContent='Press Ctrl+C'}setTimeout(()=>{b.textContent='Copy'},1800)});
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();
+ const n=document.getElementById('n').value.trim(),em=document.getElementById('e').value.trim(),m=document.getElementById('m').value.trim();
+ location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\nFrom: '+n+' ('+em+')');
+ document.getElementById('smsg').textContent='Opening your email app. Press send there to deliver your message.'});
+
+/* Click any box and it pops a little */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.card,.stat,.group,.cc,.edu,.srows li,.tools li');if(!b)return;
+ b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ b.addEventListener('animationend',()=>b.classList.remove('pop'),{once:true})});
 </script>
 </body>
 </html>
