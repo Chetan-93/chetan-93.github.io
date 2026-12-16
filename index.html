@@ -281,22 +281,31 @@ main{animation:arrive .9s 3.15s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes arrive{from{scale:1.12;opacity:0}}
 .mini{backdrop-filter:none}
 .aura{filter:none;background:radial-gradient(circle,rgba(139,92,246,.45),transparent 65%);animation:none}
+
+#blade{overflow:visible}
+.zap{animation:zap .18s steps(2) infinite}
+@keyframes zap{0%{opacity:0}50%{opacity:1;stroke:#fff}}
+#intro{animation:gone .1s 5.6s forwards,quake .09s linear 1.4s 9,quake .07s linear 2.55s 8}
+.half.a{animation:slipA .12s 2.75s forwards,gone .01s 3.15s forwards}
+.half.c{animation:slipC .12s 2.75s forwards,gone .01s 3.15s forwards}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="half a"></div><div class="half c"></div><div class="charge"></div><div class="charge two"></div><canvas id="flame"></canvas><canvas id="boom"></canvas><svg id="knight" viewBox="0 -40 320 340" aria-hidden="true">
-<path d="M135 120Q60 170 45 285Q95 260 120 280L160 160Z" fill="#6D28D9"/>
-<g stroke="#C4B5FD" stroke-width="3" fill="#2E1D55">
-<path d="M135 205L112 285H148L160 222L178 285H214L185 205Z"/>
-<path d="M125 120Q160 102 195 120L186 208H134Z"/>
-<path d="M160 118V205M136 180H184" fill="none"/>
-<path d="M135 62Q135 35 162 35Q190 35 190 65V108H135Z"/>
-<circle cx="128" cy="128" r="19"/></g>
-<path d="M150 70H192" stroke="#F5D0FE" stroke-width="8" style="filter:drop-shadow(0 0 8px #E879F9)"/>
-<path d="M160 36Q135 -2 92 18Q128 20 145 45Z" fill="#C026D3"/>
-<g id="arm"><path d="M182 132L222 130" stroke="#8B7BC0" stroke-width="20" stroke-linecap="round"/>
-<g style="filter:drop-shadow(0 0 12px #C026D3)"><path d="M214 108V-15L224 -36L234 -15V108Z" fill="#F1EBFF"/><path d="M224 100V-20" stroke="#8B5CF6" stroke-width="3"/><path d="M198 108H250V118H198Z" fill="#D8B4FE"/><path d="M218 118H230V150H218Z" fill="#4C1D95"/></g>
-<circle cx="224" cy="132" r="12" fill="#C4B5FD"/></g></svg><div class="flash"></div><svg id="blade" viewBox="0 0 600 160" fill="none">
+<div id="intro" aria-hidden="true"><div class="half a"></div><div class="half c"></div><div class="charge"></div><div class="charge two"></div><canvas id="flame"></canvas><canvas id="boom"></canvas><svg id="knight" viewBox="0 -60 320 360" aria-hidden="true">
+<defs><linearGradient id="ar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C4B5FD"/><stop offset=".35" stop-color="#4C2F8F"/><stop offset=".7" stop-color="#1B1035"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+<path d="M140 115Q40 140 15 285L48 262L62 292L88 265L112 292L132 250L170 150Z" fill="#581C87" stroke="#C026D3" stroke-width="3"/>
+<g fill="url(#ar)" stroke="#E9D5FF" stroke-width="2.5" stroke-linejoin="round">
+<path d="M136 205L120 248L110 285H152L157 240L162 222L170 240L180 285H222L198 248L188 205Z"/><path d="M122 244L138 230L154 246L138 258ZM170 246L186 230L201 244L186 258Z"/>
+<path d="M120 122L160 105L202 122L190 180L196 210H126L134 180Z"/>
+<path d="M132 60L162 30L194 60V98L178 114H148L132 98Z"/>
+<path d="M136 55Q92 40 96 -8Q112 30 148 38ZM190 55Q232 40 230 -8Q214 30 178 38Z"/>
+<path d="M140 110Q100 90 90 140L112 134L118 156Q132 140 148 134ZM180 110Q220 90 232 138L210 132L204 154Q190 140 174 134Z"/></g>
+<path d="M142 68L160 76L162 98L164 76L186 68" fill="none" stroke="#F5D0FE" stroke-width="6" style="filter:drop-shadow(0 0 9px #E879F9)"/>
+<path class="gem" d="M162 130L176 148L162 170L148 148Z" fill="#F0ABFC"/><path d="M126 190H196" stroke="#D8B4FE" stroke-width="7"/>
+<path d="M62 135L108 126L132 145Q130 215 96 245Q62 215 62 135Z" fill="url(#ar)" stroke="#F0ABFC" stroke-width="4"/><path class="gem" d="M97 152L112 180L97 215L82 180Z" fill="#C026D3"/>
+<g id="arm"><path d="M182 132L222 130" stroke="url(#ar)" stroke-width="24" stroke-linecap="round"/>
+<g style="filter:drop-shadow(0 0 14px #C026D3)"><path d="M212 106L206 60L214 50L208 10L224 -55L240 10L234 50L242 60L236 106Z" fill="#F1EBFF" stroke="#A855F7" stroke-width="3"/><path class="rune" d="M224 98L218 78L230 62L218 44L230 26L224 -30" fill="none" stroke="#9333EA" stroke-width="3"/><path d="M186 96Q205 122 224 106Q243 122 262 96L252 124H196Z" fill="#D8B4FE"/><path d="M217 120H231V152H217Z" fill="#2E1065"/><circle class="gem" cx="224" cy="160" r="9" fill="#F0ABFC"/></g>
+<circle cx="224" cy="134" r="13" fill="url(#ar)" stroke="#E9D5FF" stroke-width="2"/></g></svg><div class="flash"></div><svg id="blade" viewBox="0 0 600 160" fill="none">
 <defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#C9B8FF"/><stop offset=".52" stop-color="#6D4BC4"/><stop offset="1" stop-color="#E9DDFF"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0ABFC"/><stop offset="1" stop-color="#4C1D95"/></linearGradient></defs>
 <path d="M170 58L500 62L590 80L500 98L170 102L182 80Z" fill="url(#st)" stroke="#E9D5FF" stroke-width="2"/>
 <path d="M190 80H540" stroke="#4C1D95" stroke-width="5" stroke-linecap="round"/>
@@ -305,7 +314,7 @@ main{animation:arrive .9s 3.15s cubic-bezier(.2,.8,.2,1) backwards}
 <rect x="55" y="68" width="86" height="24" rx="6" fill="#2E1065"/>
 <path d="M66 68l12 24M84 68l12 24M102 68l12 24M120 68l12 24" stroke="#A78BFA" stroke-width="5"/>
 <path d="M58 80L36 58L10 80L36 102Z" fill="url(#gd)" stroke="#E9D5FF" stroke-width="2"/>
-<circle class="gem" cx="155" cy="80" r="11" fill="#F0ABFC"/><circle class="gem" cx="35" cy="80" r="7" fill="#F0ABFC"/></svg><b>Portfolio</b><span>Chetan Kumar, Data Analyst</span><em></em></div>
+<circle class="gem" cx="155" cy="80" r="11" fill="#F0ABFC"/><circle class="gem" cx="35" cy="80" r="7" fill="#F0ABFC"/><path class="zap" d="M180 50L230 30L250 52L310 20L335 55L400 28L430 58L500 40L590 80L505 122L450 104L420 138L360 106L330 135L270 108L245 130L180 108" fill="none" stroke="#F0ABFC" stroke-width="3"/><path d="M150 8L118 -14L126 26ZM150 152L118 174L126 134Z" fill="url(#gd)" stroke="#E9D5FF"/></svg><b>Portfolio</b><span>Chetan Kumar, Data Analyst</span><em></em></div>
 <div class="progress" id="progress"></div>
 <div id="glow"></div><canvas id="fx" aria-hidden="true"></canvas><button id="top" type="button" aria-label="Back to top">↑</button>
 <div class="wrap">
@@ -630,13 +639,22 @@ const el=document.getElementById('intro'),c=document.getElementById('boom');
 el.addEventListener('click',()=>el.remove());
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,R=Math.random;
-setTimeout(()=>{if(!el.isConnected)return;
- const S=Array.from({length:110},(_,i)=>{const t=R(),d=R()<.5?-1:1;return{x:t*W,y:H*(.65-.3*t),u:(R()-.5)*14+d*H*.004,v:d*(2+R()*13),l:1,r:R()*6.28,s:i<28?10+R()*28:2+R()*4,shard:i<28}});
- let k=0;(function go(){k++;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
-  x.strokeStyle='rgba(216,180,254,'+Math.max(0,1-k/45)+')';x.lineWidth=Math.max(1,18-k/3);x.beginPath();x.arc(W/2,H/2,k*W/40,0,6.2832);x.stroke();
-  for(const p of S){if(p.l<=0)continue;p.x+=p.u;p.y+=p.v;p.v+=.25;p.u*=.98;p.l-=.014;p.r+=.2;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.shard?'#A855F7':'#F5D0FE';
-   x.save();x.translate(p.x,p.y);x.rotate(p.r);x.beginPath();x.moveTo(0,-p.s);x.lineTo(p.s*.6,p.s*.5);x.lineTo(-p.s*.4,p.s*.3);x.fill();x.restore()}
-  x.globalAlpha=1;if(k<90&&el.isConnected)requestAnimationFrame(go);else x.clearRect(0,0,W,H)})()},2600);
+setTimeout(()=>{if(!el.isConnected)return;el.style.pointerEvents='none';
+ const nx=W<700?5:10,ny=8,P=[],T=[];
+ for(let j=0;j<=ny;j++){P[j]=[];for(let i=0;i<=nx;i++)P[j][i]=[W*i/nx+(i&&i<nx?(R()-.5)*W/nx*.7:0),H*j/ny+(j&&j<ny?(R()-.5)*H/ny*.7:0)]}
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=P[j][i],b=P[j][i+1],d=P[j+1][i],e=P[j+1][i+1];
+  for(const v of [[a,b,e],[a,e,d]]){const cx=(v[0][0]+v[1][0]+v[2][0])/3,cy=(v[0][1]+v[1][1]+v[2][1])/3,side=cy-H*(.65-.3*cx/W);
+   T.push({x:cx,y:cy,p:v.map(q=>[q[0]-cx,q[1]-cy]),u:(cx-W/2)*.012+(R()-.5)*5,v:(side<0?-1:1)*(3+R()*7)-3,a:0,s:(R()-.5)*.16,f:0,fs:.04+R()*.12,w:Math.abs(side)/H*350})}}
+ const G=Array.from({length:90},()=>{const t=R();return{x:t*W,y:H*(.65-.3*t),u:(R()-.5)*12,v:(R()-.7)*12}});
+ const t0=performance.now();
+ (function go(now){const age=Math.max(0,now-t0);x.clearRect(0,0,W,H);
+  if(age>2300||!el.isConnected)return;
+  x.globalAlpha=Math.min(1,(2300-age)/600);
+  for(const s of T){if(age>s.w){s.x+=s.u;s.y+=s.v;s.v+=.34;s.a+=s.s;s.f+=s.fs}
+   x.save();x.translate(s.x,s.y);x.rotate(s.a);x.scale(Math.cos(s.f),1);x.beginPath();s.p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();
+   x.fillStyle=Math.sin(s.f*2)>.8?'rgba(233,213,255,.75)':age<200?'#1a0f33':'rgba(46,24,90,.72)';x.fill();x.strokeStyle='rgba(240,220,255,.85)';x.lineWidth=1.5;x.stroke();x.restore()}
+  x.fillStyle='#F5D0FE';for(const g of G){g.x+=g.u;g.y+=g.v;g.v+=.22;x.fillRect(g.x,g.y,3,3)}
+  x.globalAlpha=1;requestAnimationFrame(go)})(t0)},3150);
 })();
 </script>
 </body>
