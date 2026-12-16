@@ -133,10 +133,8 @@ footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line);font-s
 @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.ball{max-width:340px}nav a{margin-left:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.load{opacity:1;transform:none}.bar i{width:var(--w)!important}}
-/* Bigger ball, right side */
 @media(min-width:821px){.hero{grid-template-columns:.85fr 1.15fr}.ball{max-width:600px;margin:0 0 0 auto;left:min(80px,max(0px,calc((100vw - 1080px)/2)))}}
 @media(max-width:820px){.ball{max-width:400px}}
-/* Intro animation */
 #intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;text-align:center;animation:introOut .7s 2.1s cubic-bezier(.7,0,.3,1) forwards}
 #intro b{font:800 clamp(3rem,12vw,8rem)/1 var(--head);color:var(--cyan);animation:introIn .9s cubic-bezier(.2,.8,.2,1) both}
 #intro span{color:var(--muted);margin-top:12px;animation:introIn .9s .35s both}
@@ -184,7 +182,6 @@ footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line);font-s
     <p class="sub rv">Numbers from my own projects.</p>
     <div class="stats" id="stats"></div>
   </section>
-
   <section id="featured">
     <h2 class="rv">⭐ Featured - Business Command Center</h2>
     <p class="sub rv">Pure Excel MIS Dashboard. Entire business on one page - Sales, Stock, Profit, Attendance.</p>
@@ -207,7 +204,6 @@ footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line);font-s
       </div>
     </div>
   </section>
-
   <section id="projects">
     <h2 class="rv">Projects</h2>
     <p class="sub rv">14 projects I built myself, with the tools I used and the result I found. Use filters to explore.</p>
@@ -222,7 +218,6 @@ footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line);font-s
     </div>
     <div class="grid" id="cases"></div>
   </section>
-
   <section id="skills">
     <h2 class="rv">Technical Skills</h2>
     <p class="sub rv">The tools I use, grouped by type.</p>
@@ -233,13 +228,11 @@ footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line);font-s
       <div class="group rv" style="--d:0.30000000000000004s"><div class="ghead"><span class="gico" aria-hidden="true">⚡</span><h3>APIs &amp; Automation</h3></div><ul class="srows"><li>FFmpeg</li><li>YouTube Data API</li><li>Web Scraping</li><li>Data Processing</li><li>File Handling</li></ul></div>
     </div>
   </section>
-
   <section id="about">
     <h2 class="rv">Background</h2>
     <p class="sub rv">I focus on practical work: take messy data, clean it, build a dashboard from it, and say what the business should do next.</p>
     <div class="edu rv"><div><strong>Diploma in Computer Science</strong><br>Govt. Polytechnic, Neemrana, Alwar</div><div>2022 – 2025</div></div>
   </section>
-
   <section id="contact" class="contact">
     <h2 class="rv">Contact me</h2>
     <p class="sub rv">I'm looking for Data Analyst Intern and Junior Data Analyst roles. Send me a message or email me directly.</p>
@@ -266,23 +259,22 @@ footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--line);font-s
 </div>
 </main>
 <div class="wrap"><footer>© 2026 Chetan Kumar - 15 Projects | 1 Featured + 14 Projects</footer></div>
-
 <script>
 const projects=[
- {name:"StockPilot: Inventory Intelligence",flagship:true,text:"Live web app for shop stock - login, add product, sell, bill print, low stock alerts, reorder suggestions, dead stock and WhatsApp supplier order. Data saved in Firebase Firestore.",tools:["JavaScript","Firebase","Firestore","Tailwind CSS"],insight:"Found 32% dead stock, which stopped over-ordering. Reorder based on last 14 days sales.",num:32,unit:"%",label:"of stock was dead stock",img:"images/project1.jpg",links:[["Live demo","https://chetan-93.github.io/Stockpilot/"],["GitHub","https://github.com/chetan-93/Stockpilot"]]},
- {name:"Sales Performance Dashboard",text:"An interactive management dashboard for revenue, profit, and monthly and regional performance.",tools:["Power BI","DAX","Excel"],insight:"The top 3 regions generated 68% of revenue.",num:68,unit:"%",label:"of revenue from the top 3 regions",img:"images/project2.jpg",links:[["View PDF","Sales-Dashboard.pdf"],["GitHub","https://github.com/chetan-93/sales-performance-dashboard"]]},
- {name:"Face Attendance System",text:"Webcam detects face and marks attendance automatically in Excel with name, date and time. No duplicate entry for same person same day.",tools:["Python","OpenCV","Pandas","Excel"],insight:"Marks attendance in under 2 seconds per person, with 0 duplicate entries.",img:"images/project3.jpg",links:[["GitHub","https://github.com/chetan-93/face-attendance-system"]]},
- {name:"Retail Sales Analysis",text:"Analysis of 10,000+ transaction rows to find top products and trends.",tools:["Excel","Pivot Tables","XLOOKUP","Charts"],insight:"Sales rose 42% in December, a festive-season pattern.",num:42,unit:"%",label:"sales jump in December",img:"images/project4.jpg",links:[["GitHub","https://github.com/chetan-93/retail-sales-analysis"]]},
- {name:"E-Commerce Revenue Analysis",text:"Found repeat customers and average order value using JOINs, GROUP BY and window functions.",tools:["SQL","MySQL","Excel"],insight:"Repeat customers were only 18% of buyers but gave 41% of revenue.",num:41,unit:"%",label:"of revenue from 18% repeat customers",img:"images/project5.jpg",links:[["GitHub","https://github.com/chetan-93/ecommerce-revenue-analysis"]]},
- {name:"Customer Churn Analysis",text:"Analysis of customer retention patterns with Pandas and Matplotlib.",tools:["Python","Pandas","Matplotlib"],insight:"Churn was 3x higher for users inactive for 6 months.",num:3,unit:"x",label:"higher churn after 6 months inactive",img:"images/project6.jpg",links:[["GitHub","https://github.com/chetan-93/customer-churn-analysis"]]},
- {name:"HR Attendance MIS Report",text:"Daily MIS report for attendance, leaves and late entries with auto summary.",tools:["Excel","Pivot Tables","Charts"],insight:"Monday absenteeism was 24% higher than other days.",num:24,unit:"%",label:"higher absenteeism on Monday",img:"images/project7.jpg",links:[]},
- {name:"Bank Loan Defaulter Analysis",text:"Analysed loan data to find who is most likely to default.",tools:["SQL","Excel"],insight:"Low CIBIL customers defaulted 35% more.",num:35,unit:"%",label:"higher default in low CIBIL group",img:"images/project8.jpg",links:[]},
- {name:"Hospital Patient Dashboard",text:"OPD, patient flow and doctor-wise load dashboard.",tools:["Power BI","DAX"],insight:"Tuesday OPD rush was 40% higher.",num:40,unit:"%",label:"higher OPD rush on Tuesday",img:"images/project9.jpg",links:[]},
- {name:"Superstore Profit Analysis",text:"Discount vs Profit analysis for Superstore sales.",tools:["Power BI","Excel"],insight:"Discount above 20% cut profit by 12%.",num:12,unit:"%",label:"profit drop on high discount",img:"images/project10.jpg",links:[]},
- {name:"Zomato Restaurant Analysis",text:"Rating, orders and delivery time analysis.",tools:["Python","Pandas"],insight:"4.5+ rated restaurants got 3x more orders.",num:3,unit:"x",label:"more orders for top rated",img:"images/project11.jpg",links:[]},
- {name:"IPL Match Analysis",text:"Toss, venue and player performance analysis.",tools:["Python","Matplotlib"],insight:"Toss winning team won 55% matches.",num:55,unit:"%",label:"win rate for toss winner",img:"images/project12.jpg",links:[]},
- {name:"YouTube Channel Analytics",text:"Shorts vs Long video subscriber growth analysis.",tools:["Python","YouTube Data API"],insight:"60% subscribers came from Shorts.",num:60,unit:"%",label:"subscribers from Shorts",img:"images/project13.jpg",links:[]},
- {name:"Amazon Festival Sales Analysis",text:"Diwali sale performance for Electronics category.",tools:["SQL","Power BI"],insight:"Electronics sales up 70% in Diwali sale.",num:70,unit:"%",label:"sales jump in Diwali sale",img:"images/project14.jpg",links:[]}
+ {name:"StockPilot: Inventory Intelligence",flagship:true,text:"Live web app for shop stock - login, add product, sell, bill print, low stock alerts, reorder suggestions, dead stock and WhatsApp supplier order. Data saved in Firebase Firestore.",tools:["JavaScript","Firebase","Firestore","Tailwind CSS"],insight:"Found 32% dead stock, which stopped over-ordering. Reorder based on last 14 days sales.",num:32,unit:"%",label:"of stock was dead stock",img:"images/project1.jpg",links:[["Live demo","https://chetan-93.github.io/Stockpilot/"],["GitHub","https://github.com/Chetan-93/Stockpilot"]]},
+ {name:"Sales Performance Dashboard",text:"An interactive management dashboard for revenue, profit, and monthly and regional performance.",tools:["Power BI","DAX","Excel"],insight:"The top 3 regions generated 68% of revenue.",num:68,unit:"%",label:"of revenue from the top 3 regions",img:"images/project2.jpg",links:[["View PDF","Sales-Dashboard.pdf"],["GitHub","https://github.com/Chetan-93/sales-performance-dashboard"]]},
+ {name:"Face Attendance System",text:"Webcam detects face and marks attendance automatically in Excel with name, date and time. No duplicate entry for same person same day.",tools:["Python","OpenCV","Pandas","Excel"],insight:"Marks attendance in under 2 seconds per person, with 0 duplicate entries.",img:"images/project3.jpg",links:[["GitHub","https://github.com/Chetan-93/face-attendance-system"]]},
+ {name:"Retail Sales Analysis",text:"Analysis of 10,000+ transaction rows to find top products and trends.",tools:["Excel","Pivot Tables","XLOOKUP","Charts"],insight:"Sales rose 42% in December, a festive-season pattern.",num:42,unit:"%",label:"sales jump in December",img:"images/project4.jpg",links:[["GitHub","https://github.com/Chetan-93/retail-sales-analysis"]]},
+ {name:"E-Commerce Revenue Analysis",text:"Found repeat customers and average order value using JOINs, GROUP BY and window functions.",tools:["SQL","MySQL","Excel"],insight:"Repeat customers were only 18% of buyers but gave 41% of revenue.",num:41,unit:"%",label:"of revenue from 18% repeat customers",img:"images/project5.jpg",links:[["GitHub","https://github.com/Chetan-93/ecommerce-revenue-analysis"]]},
+ {name:"Customer Churn Analysis",text:"Analysis of customer retention patterns with Pandas and Matplotlib.",tools:["Python","Pandas","Matplotlib"],insight:"Churn was 3x higher for users inactive for 6 months.",num:3,unit:"x",label:"higher churn after 6 months inactive",img:"images/project6.jpg",links:[["GitHub","https://github.com/Chetan-93/customer-churn-analysis"]]},
+ {name:"HR Attendance MIS Report",text:"Daily MIS report for attendance, leaves and late entries with auto summary.",tools:["Excel","Pivot Tables","Charts"],insight:"Monday absenteeism was 24% higher than other days.",num:24,unit:"%",label:"higher absenteeism on Monday",img:"images/project7.jpg",links:[["GitHub","https://github.com/Chetan-93/hr-attendance-mis-report"]]},
+ {name:"Bank Loan Defaulter Analysis",text:"Analysed loan data to find who is most likely to default.",tools:["SQL","Excel"],insight:"Low CIBIL customers defaulted 35% more.",num:35,unit:"%",label:"higher default in low CIBIL group",img:"images/project8.jpg",links:[["GitHub","https://github.com/Chetan-93/bank-loan-defaulter-analysis"]]},
+ {name:"Hospital Patient Dashboard",text:"OPD, patient flow and doctor-wise load dashboard.",tools:["Power BI","DAX"],insight:"Tuesday OPD rush was 40% higher.",num:40,unit:"%",label:"higher OPD rush on Tuesday",img:"images/project9.jpg",links:[["GitHub","https://github.com/Chetan-93/hospital-management-dashboard"]]},
+ {name:"Superstore Profit Analysis",text:"Discount vs Profit analysis for Superstore sales.",tools:["Power BI","Excel"],insight:"Discount above 20% cut profit by 12%.",num:12,unit:"%",label:"profit drop on high discount",img:"images/project10.jpg",links:[["GitHub","https://github.com/Chetan-93/superstore-profit-analysis"]]},
+ {name:"Zomato Restaurant Analysis",text:"Rating, orders and delivery time analysis.",tools:["Python","Pandas"],insight:"4.5+ rated restaurants got 3x more orders.",num:3,unit:"x",label:"more orders for top rated",img:"images/project11.jpg",links:[["GitHub","https://github.com/Chetan-93/zomato-restaurant-analysis"]]},
+ {name:"IPL Match Analysis",text:"Toss, venue and player performance analysis.",tools:["Python","Matplotlib"],insight:"Toss winning team won 55% matches.",num:55,unit:"%",label:"win rate for toss winner",img:"images/project12.jpg",links:[["GitHub","https://github.com/Chetan-93/ipl-match-analysis"]]},
+ {name:"YouTube Channel Analytics",text:"Shorts vs Long video subscriber growth analysis.",tools:["Python","YouTube Data API"],insight:"60% subscribers came from Shorts.",num:60,unit:"%",label:"subscribers from Shorts",img:"images/project13.jpg",links:[["GitHub","https://github.com/Chetan-93/youtube-channel-analytics"]]},
+ {name:"Amazon Festival Sales Analysis",text:"Diwali sale performance for Electronics category.",tools:["SQL","Power BI"],insight:"Electronics sales up 70% in Diwali sale.",num:70,unit:"%",label:"sales jump in Diwali sale",img:"images/project14.jpg",links:[["GitHub","https://github.com/Chetan-93/amazon-festival-sales-analysis"]]}
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
