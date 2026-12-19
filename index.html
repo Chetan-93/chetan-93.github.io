@@ -54,7 +54,6 @@ section{padding:90px 0;position:relative;z-index:1}h2{font:800 2.4rem/1.1 var(--
 .card:hover{translate:0 -8px;border-color:var(--v);box-shadow:0 20px 50px rgba(139,92,246,.25)}.card:hover::before{opacity:1}
 .card figure{margin:0;aspect-ratio:16/8;background:linear-gradient(135deg,#2b1d52,#120a22);position:relative;overflow:hidden}.card figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s}.card:hover img{scale:1.07}
 .card figure b{position:absolute;left:16px;top:8px;font:800 2.4rem var(--head);color:rgba(255,255,255,.9);text-shadow:0 0 24px var(--v);z-index:2}
-.card figure s{position:absolute;inset:auto 0 0 0;height:60%;display:flex;align-items:flex-end;gap:7px;padding:0 20px;text-decoration:none}.card figure s u{flex:1;height:var(--h);background:linear-gradient(var(--c),rgba(139,92,246,.2));border-radius:5px 5px 0 0;transform-origin:bottom;animation:gr2 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-.3s)}@keyframes gr2{from{transform:scaleY(.35)}}
 .ci{padding:20px;position:relative}.card h3{font:700 1.25rem/1.2 var(--head);margin:0 0 8px}.card p{color:var(--mut);margin:0;font-size:.97rem}.flag{display:inline-block;background:var(--c);color:#082f35;padding:1px 10px;border-radius:99px;font-size:.78rem;font-weight:700;margin-bottom:8px}
 .card a{font-weight:600;margin-right:16px;color:var(--c)}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.sk{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg2);transition:translate .3s,border-color .3s}.sk:hover{translate:0 -6px;border-color:var(--v)}
@@ -83,7 +82,7 @@ form{border:1px solid var(--line);border-radius:22px;padding:26px;background:var
 <p class="lead a" style="--d:.3s">I'm a data analyst in Haryana, India. I clean messy data, build dashboards in Power BI, and turn the results into decisions a business can act on.</p>
 <div class="btns a" style="--d:.4s"><a class="btn p mg" href="resume.pdf">Download resume</a><a class="btn mg" href="#work">See my work</a></div>
 <div class="kp a" style="--d:.5s"><div><b data-to="16">0</b><span>projects built</span></div><div><b data-to="10000" data-s="+">0</b><span>rows analysed</span></div><div><b>2 h → 2 min</b><span>daily reporting</span></div></div></div>
-<div class="ball a stage" style="--d:.4s" id="ball"><i class="halo"></i><i class="ring r1"></i><i class="ring r2"></i><span class="rl t">RELIC / 001</span><svg class="blade-art" viewBox="0 0 520 700" role="img" aria-label="The Astral Edge, a legendary silver and gold sword"></svg><span class="rl b">THE ASTRAL EDGE <b>✦</b></span><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div></div></div>
+<div class="ball a stage" style="--d:.4s" id="ball"><span class="rl t">RELIC / 001</span><svg class="blade-art" viewBox="0 0 520 700" role="img" aria-label="The Astral Edge"></svg><span class="rl b">THE ASTRAL EDGE <b>✦</b></span><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div></div></div>
 <div class="mq" aria-hidden="true"><div class="tr" id="tr"></div></div>
 <div class="w"><section id="impact"><h2 class="rv">What my analysis found</h2><p class="sub rv">Real numbers from my own projects.</p><div class="stats" id="stats"></div></section>
 <section id="featured"><h2 class="rv">⭐ Featured: Business Command Center</h2><p class="sub rv">Pure Excel MIS dashboard. Sales, stock, profit and attendance on one page.</p>
@@ -124,13 +123,12 @@ const projects=[
  {name:"YouTube Channel Analytics",text:"Shorts vs Long video subscriber growth analysis.",tools:["Python","YouTube Data API"],insight:"60% subscribers came from Shorts.",num:60,unit:"%",label:"subscribers from Shorts",img:"images/project13.jpg",links:[["GitHub","https://github.com/Chetan-93/youtube-channel-analytics"]]},
  {name:"Amazon Festival Sales Analysis",text:"Diwali sale performance for Electronics category.",tools:["SQL","Power BI"],insight:"Electronics sales up 70% in Diwali sale.",num:70,unit:"%",label:"sales jump in Diwali sale",img:"images/project14.jpg",links:[["GitHub","https://github.com/Chetan-93/amazon-festival-sales-analysis"]]}
 ];
-// Featured project links: put the real URLs here, e.g. ['GitHub','https://github.com/chetan-93/your-repo-name']
 const featuredLinks=[];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#fl').innerHTML=featuredLinks.map(l=>`<a class="btn p" href="${l[1]}" target="_blank" rel="noopener">${l[0]} →</a>`).join('');
 const pct=p=>p.unit==='x'?Math.min(p.num*20,100):p.num;
 $('#stats').innerHTML=projects.filter(p=>p.num).map((p,i)=>`<div class="st rv" style="--d:${i*.07}s"><b><span class="cnt" data-to="${p.num}">0</span>${p.unit}</b><em>${esc(p.label)}</em><div class="bar"><i data-w="${pct(p)}"></i></div></div>`).join('');
-$('#grid').innerHTML=projects.map((p,i)=>`<article class="card rv" style="--d:${(i%3)*.08}s"><figure><img src="${p.img}" alt="Screenshot of ${esc(p.name)}" loading="lazy" onerror="this.remove()"><b>${String(i+1).padStart(2,'0')}</b><s aria-hidden="true">${Array.from({length:8},(_,k)=>`<u style="--k:${k};--h:${25+(i*37+k*23)%65}%"></u>`).join('')}</s></figure><div class="ci">${p.flagship?'<span class="flag">Flagship project</span>':''}<h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><ul class="tg">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="ins"><span>Result</span>${esc(p.insight)}</div><div>${p.links.map(l=>`<a href="${l[1]}">${esc(l[0])}</a>`).join('')}</div></div></article>`).join('');
+$('#grid').innerHTML=projects.map((p,i)=>`<article class="card rv" style="--d:${(i%3)*.08}s"><figure><img src="${p.img}" alt="Screenshot of ${esc(p.name)}" loading="lazy" onerror="this.remove()"><b>${String(i+1).padStart(2,'0')}</b></figure><div class="ci">${p.flagship?'<span class="flag">Flagship project</span>':''}<h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><ul class="tg">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="ins"><span>Result</span>${esc(p.insight)}</div><div>${p.links.map(l=>`<a href="${l[1]}">${esc(l[0])}</a>`).join('')}</div></div></article>`).join('');
 const F=['all','Excel','Power BI','Python','SQL','JavaScript','Firebase'],cards=[...document.querySelectorAll('.card')];let cur='all';
 $('#fs').innerHTML=F.map(f=>`<button class="fb${f==='all'?' on':''}" data-f="${f}">${f==='all'?'All':f} (${projects.filter(p=>f==='all'||p.tools.join(' ').includes(f)).length})</button>`).join('');
 function run(){const s=$('#q').value.trim().toLowerCase();let n=0;cards.forEach((c,i)=>{const p=projects[i],ok=(cur==='all'||p.tools.join(' ').includes(cur))&&[p.name,p.text,p.insight,p.tools.join(' ')].join(' ').toLowerCase().includes(s);c.style.display=ok?'':'none';if(ok){n++;c.classList.add('in');if(!reduce)c.animate([{opacity:0,scale:.9},{opacity:1,scale:1}],{duration:420,delay:n*35,fill:'backwards'})}});$('#cnt').textContent=n?`Showing ${n} of ${cards.length} projects`:'No project matches that search.'}
@@ -158,59 +156,28 @@ if(!reduce){document.querySelectorAll('.mg').forEach(b=>{b.addEventListener('poi
   for(const p of P){p.x=(p.x+p.u+W)%W;p.y=(p.y+p.v+H)%H;const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<140){p.x+=dx/d*1.2;p.y+=dy/d*1.2}x.fillStyle='rgba(216,180,254,.7)';x.fillRect(p.x,p.y,2.4,2.4)}
   for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120){x.strokeStyle='rgba(139,92,246,'+.4*(1-d/120)+')';x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
   for(const p of P){const d=Math.hypot(p.x-m.x,p.y-m.y);if(d<150){x.strokeStyle='rgba(34,211,238,'+.6*(1-d/150)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke()}}})()})();
-
 const MAIL='kumarkrishan65810@gmail.com';$('#cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(MAIL);b.textContent='Copied'}catch(_){b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)};
 $('#cf').onsubmit=e=>{e.preventDefault();const n=$('#n').value.trim(),em=$('#e').value.trim(),m=$('#m').value.trim();location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\nFrom: '+n+' ('+em+')');$('#msg').textContent='Opening your email app. Press send there to deliver your message.'};
 </script>
 <style>
-.stage{display:grid;place-items:center;aspect-ratio:auto;height:clamp(440px,66vh,640px);width:min(100%,540px);cursor:default;overflow:hidden;border:1px solid rgba(214,166,79,.25);border-radius:46% 46% 22px 22px;background:radial-gradient(ellipse at 50% 45%,rgba(97,62,128,.28),rgba(14,9,24,.75) 60%,transparent 80%)}
-.stage .halo{position:absolute;width:62%;height:62%;border-radius:50%;background:radial-gradient(circle,rgba(133,94,179,.34),rgba(213,166,77,.1) 45%,transparent 72%);filter:blur(12px);animation:hb 4.8s ease-in-out infinite}
-.stage .ring{position:absolute;width:74%;aspect-ratio:1;border:1px solid rgba(213,166,77,.34);border-radius:50%;animation:rt 34s linear infinite}.stage .r2{width:90%;border-style:dashed;border-color:rgba(160,124,197,.25);animation:rt 48s linear infinite reverse}
-.stage .ring::before{content:"✦";position:absolute;left:10%;top:18%;color:#e9cf95;text-shadow:0 0 12px #d5a64d}
-.blade-art{position:relative;z-index:2;height:min(52vh,400px);width:auto;overflow:visible;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(143,108,189,.3));animation:sf 6s ease-in-out infinite}
-.blade-art .runes{animation:rp 2.8s ease-in-out infinite alternate}.blade-art .blade-light{animation:bw 5.2s ease-in-out infinite}
+/* SWORD FREE - NO BOX */
+.stage{display:grid;place-items:center;height:clamp(480px,68vh,660px);width:min(100%,560px);cursor:default;overflow:visible;border:none!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.stage .halo,.stage .ring{display:none!important}
+.blade-art{position:relative;z-index:2;height:min(62vh,520px);width:auto;overflow:visible;filter:drop-shadow(0 0 25px rgba(213,166,77,.8)) drop-shadow(0 0 60px rgba(139,92,246,.6));animation:swordFree 4s ease-in-out infinite,swordGlow 2.2s ease-in-out infinite alternate;cursor:pointer}
+.blade-art:hover{transform:scale(1.08) rotate(2deg)}
+@keyframes swordFree{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(2deg) scale(1.03)}}
+@keyframes swordGlow{from{filter:drop-shadow(0 0 15px rgba(213,166,77,.6))}to{filter:drop-shadow(0 0 35px rgba(255,230,160,1)) drop-shadow(0 0 80px rgba(139,92,246,.9))}}
 .rl{position:absolute;z-index:3;left:0;right:0;text-align:center;font:600 .72rem/1 var(--body);letter-spacing:.3em;color:#d5b978}.rl.t{top:6%}.rl.b{bottom:5%;color:#e9ddbb}.rl b{color:#d5a64d}
 .sp{position:absolute;z-index:3;width:5px;height:5px;border-radius:50%;background:#fff0c1;box-shadow:0 0 12px 3px #d5a64d;animation:sd 3.5s ease-in-out infinite}.s1{top:26%;left:20%}.s2{right:18%;top:48%;animation-delay:-1.2s}.s3{left:28%;bottom:24%;animation-delay:-2.2s}
-@keyframes sf{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
-@keyframes bw{0%,100%{filter:brightness(1)}50%{filter:brightness(1.2) drop-shadow(0 0 12px rgba(255,230,160,.5))}}
-@keyframes hb{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.12);opacity:1}}
-@keyframes rt{to{transform:rotate(360deg)}}@keyframes rp{from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 8px #e5c98b)}}
 @keyframes sd{0%,100%{transform:translate(0,0) scale(.65);opacity:.4}50%{transform:translate(10px,-24px) scale(1.2);opacity:1}}
-@media(prefers-reduced-motion:reduce){.stage *{animation:none!important}}
 </style>
 <script>
-(()=>{const sword=p=>`
-<defs>
- <linearGradient id="${p}bl" x1="0" x2="1"><stop stop-color="#e9edf7"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d0e4"/></linearGradient>
- <linearGradient id="${p}br" x1="0" x2="1"><stop stop-color="#7d86a4"/><stop offset=".5" stop-color="#9aa3c0"/><stop offset="1" stop-color="#5d6684"/></linearGradient>
- <linearGradient id="${p}gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".35" stop-color="#e0ad45"/><stop offset=".7" stop-color="#8f5b1f"/><stop offset="1" stop-color="#f3d684"/></linearGradient>
- <linearGradient id="${p}gr" x1="0" x2="1"><stop stop-color="#1b1026"/><stop offset=".5" stop-color="#5a3a78"/><stop offset="1" stop-color="#190f23"/></linearGradient>
- <radialGradient id="${p}gm" cx="35%" cy="28%"><stop stop-color="#fff"/><stop offset=".3" stop-color="#c9f1ff"/><stop offset=".65" stop-color="#5aa8e6"/><stop offset="1" stop-color="#3a2a7a"/></radialGradient>
- <linearGradient id="${p}sh" x1="0" x2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
- <clipPath id="${p}cp"><path d="M260 14C268 60 284 120 290 200L293 424H227L230 200C236 120 252 60 260 14Z"/></clipPath>
- <filter id="${p}gl" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feColorMatrix in="b" values="0 0 0 0 .6 0 0 0 0 .5 0 0 0 0 1 0 0 0 .7 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g transform="translate(260 430) scale(.82 1.03) translate(-260 -430)"><g class="blade-light" filter="url(#${p}gl)">
- <path d="M260 14C252 60 236 120 230 200L227 424H260Z" fill="url(#${p}bl)"/>
- <path d="M260 14C268 60 284 120 290 200L293 424H260Z" fill="url(#${p}br)"/>
- <path d="M260 14C252 60 236 120 230 200L227 424H293L290 200C284 120 268 60 260 14Z" fill="none" stroke="#fff3c9" stroke-width="2.5" stroke-linejoin="round"/>
- <path d="M260 70V392" stroke="#3b4262" stroke-width="9" stroke-linecap="round" opacity=".55"/><path d="M257 74V388" stroke="#fff" stroke-width="2" opacity=".7"/>
- <path d="M244 120C246 160 245 300 244 410M276 120C274 160 275 300 276 410" stroke="#fff" stroke-width="1.5" opacity=".35" fill="none"/>
- <g clip-path="url(#${p}cp)"><rect x="-120" y="0" width="90" height="440" fill="url(#${p}sh)" transform="skewX(-14)"><animate attributeName="x" values="150;420;420" keyTimes="0;.45;1" dur="4.5s" repeatCount="indefinite"/></rect></g>
- <g class="runes" fill="#7a5cc0"><path d="M260 330l7 12-7 12-7-12Z"/><path d="M260 280l5 9-5 9-5-9Z"/><path d="M260 238l4 7-4 7-4-7Z"/></g>
-</g></g>
-<g transform="translate(260 0) scale(.74 1) translate(-260 0)"><path d="M260 424C228 424 186 414 146 388C128 378 124 402 142 414C186 448 230 452 260 446C290 452 334 448 378 414C396 402 392 378 374 388C334 414 292 424 260 424Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="3" stroke-linejoin="round"/>
-<path d="M170 410C200 420 232 424 250 424M350 410C320 420 288 424 270 424" stroke="#fff4c8" stroke-width="2.5" fill="none" opacity=".7"/>
-<circle cx="140" cy="402" r="9" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2"/><circle cx="380" cy="402" r="9" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2"/></g>
-<path d="M260 404L282 430L260 456L238 430Z" fill="url(#${p}gm)" stroke="#fff0b8" stroke-width="3"/>
-<path d="M234 450H286L282 470H238Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2.5"/>
-<path d="M240 470H280L275 566H245Z" fill="url(#${p}gr)" stroke="#d7b46d" stroke-width="3"/>
-<path d="M241 484L279 500M241 502L279 518M242 520L278 536M243 538L277 554" stroke="#e0b866" stroke-width="3.5" opacity=".9"/>
-<path d="M236 566H284L288 580H232Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2.5"/>
-<path d="M260 580C226 590 224 628 260 654C296 628 294 590 260 580Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="3"/>
-<path d="M260 596L276 620L260 644L244 620Z" fill="url(#${p}gm)" stroke="#fff2c8" stroke-width="2.5"/>
-<circle cx="260" cy="430" r="5" fill="#fff" opacity=".9"/>`;
-document.querySelectorAll('.blade-art').forEach(s=>s.innerHTML=sword('h'))})();
+window.swordSVG=(p)=>`
+<defs><linearGradient id="${p}bl" x1="0" x2="1"><stop stop-color="#e9edf7"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d0e4"/></linearGradient><linearGradient id="${p}br" x1="0" x2="1"><stop stop-color="#7d86a4"/><stop offset=".5" stop-color="#9aa3c0"/><stop offset="1" stop-color="#5d6684"/></linearGradient><linearGradient id="${p}gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".35" stop-color="#e0ad45"/><stop offset=".7" stop-color="#8f5b1f"/><stop offset="1" stop-color="#f3d684"/></linearGradient><linearGradient id="${p}gr" x1="0" x2="1"><stop stop-color="#1b1026"/><stop offset=".5" stop-color="#5a3a78"/><stop offset="1" stop-color="#190f23"/></linearGradient><radialGradient id="${p}gm" cx="35%" cy="28%"><stop stop-color="#fff"/><stop offset=".3" stop-color="#c9f1ff"/><stop offset=".65" stop-color="#5aa8e6"/><stop offset="1" stop-color="#3a2a7a"/></radialGradient><linearGradient id="${p}sh" x1="0" x2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${p}cp"><path d="M260 14C268 60 284 120 290 200L293 424H227L230 200C236 120 252 60 260 14Z"/></clipPath><filter id="${p}gl" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feColorMatrix in="b" values="0 0 0 0 .6 0 0 0 0 .5 0 0 0 0 1 0 0 0 .7 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g transform="translate(260 430) scale(.82 1.03) translate(-260 -430)"><g class="blade-light" filter="url(#${p}gl)"><path d="M260 14C252 60 236 120 230 200L227 424H260Z" fill="url(#${p}bl)"/><path d="M260 14C268 60 284 120 290 200L293 424H260Z" fill="url(#${p}br)"/><path d="M260 14C252 60 236 120 230 200L227 424H293L290 200C284 120 268 60 260 14Z" fill="none" stroke="#fff3c9" stroke-width="2.5" stroke-linejoin="round"/><path d="M260 70V392" stroke="#3b4262" stroke-width="9" stroke-linecap="round" opacity=".55"/><path d="M257 74V388" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M244 120C246 160 245 300 244 410M276 120C274 160 275 300 276 410" stroke="#fff" stroke-width="1.5" opacity=".35" fill="none"/><g clip-path="url(#${p}cp)"><rect x="-120" y="0" width="90" height="440" fill="url(#${p}sh)" transform="skewX(-14)"><animate attributeName="x" values="150;420;420" keyTimes="0;.45;1" dur="4.5s" repeatCount="indefinite"/></rect></g><g class="runes" fill="#7a5cc0"><path d="M260 330l7 12-7 12-7-12Z"/><path d="M260 280l5 9-5 9-5-9Z"/><path d="M260 238l4 7-4 7-4-7Z"/></g></g></g>
+<g transform="translate(260 0) scale(.74 1) translate(-260 0)"><path d="M260 424C228 424 186 414 146 388C128 378 124 402 142 414C186 448 230 452 260 446C290 452 334 448 378 414C396 402 392 378 374 388C334 414 292 424 260 424Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="3" stroke-linejoin="round"/><path d="M170 410C200 420 232 424 250 424M350 410C320 420 288 424 270 424" stroke="#fff4c8" stroke-width="2.5" fill="none" opacity=".7"/><circle cx="140" cy="402" r="9" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2"/><circle cx="380" cy="402" r="9" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2"/></g>
+<path d="M260 404L282 430L260 456L238 430Z" fill="url(#${p}gm)" stroke="#fff0b8" stroke-width="3"/><path d="M234 450H286L282 470H238Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2.5"/><path d="M240 470H280L275 566H245Z" fill="url(#${p}gr)" stroke="#d7b46d" stroke-width="3"/><path d="M241 484L279 500M241 502L279 518M242 520L278 536M243 538L277 554" stroke="#e0b866" stroke-width="3.5" opacity=".9"/><path d="M236 566H284L288 580H232Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2.5"/><path d="M260 580C226 590 224 628 260 654C296 628 294 590 260 580Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="3"/><path d="M260 596L276 620L260 644L244 620Z" fill="url(#${p}gm)" stroke="#fff2c8" stroke-width="2.5"/><circle cx="260" cy="430" r="5" fill="#fff" opacity=".9"/>`;
+document.querySelectorAll('.blade-art').forEach(s=>s.innerHTML=window.swordSVG('h'));
 </script>
 <style>
 #intro3{background:#07050d}
@@ -229,37 +196,6 @@ document.querySelectorAll('.blade-art').forEach(s=>s.innerHTML=sword('h'))})();
 </style>
 <script>
 (()=>{
-const sword=p=>`
-<defs>
- <linearGradient id="${p}bl" x1="0" x2="1"><stop stop-color="#e9edf7"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d0e4"/></linearGradient>
- <linearGradient id="${p}br" x1="0" x2="1"><stop stop-color="#7d86a4"/><stop offset=".5" stop-color="#9aa3c0"/><stop offset="1" stop-color="#5d6684"/></linearGradient>
- <linearGradient id="${p}gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".35" stop-color="#e0ad45"/><stop offset=".7" stop-color="#8f5b1f"/><stop offset="1" stop-color="#f3d684"/></linearGradient>
- <linearGradient id="${p}gr" x1="0" x2="1"><stop stop-color="#1b1026"/><stop offset=".5" stop-color="#5a3a78"/><stop offset="1" stop-color="#190f23"/></linearGradient>
- <radialGradient id="${p}gm" cx="35%" cy="28%"><stop stop-color="#fff"/><stop offset=".3" stop-color="#c9f1ff"/><stop offset=".65" stop-color="#5aa8e6"/><stop offset="1" stop-color="#3a2a7a"/></radialGradient>
- <linearGradient id="${p}sh" x1="0" x2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
- <clipPath id="${p}cp"><path d="M260 14C268 60 284 120 290 200L293 424H227L230 200C236 120 252 60 260 14Z"/></clipPath>
- <filter id="${p}gl" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feColorMatrix in="b" values="0 0 0 0 .6 0 0 0 0 .5 0 0 0 0 1 0 0 0 .7 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g transform="translate(260 430) scale(.82 1.03) translate(-260 -430)"><g class="blade-light" filter="url(#${p}gl)">
- <path d="M260 14C252 60 236 120 230 200L227 424H260Z" fill="url(#${p}bl)"/>
- <path d="M260 14C268 60 284 120 290 200L293 424H260Z" fill="url(#${p}br)"/>
- <path d="M260 14C252 60 236 120 230 200L227 424H293L290 200C284 120 268 60 260 14Z" fill="none" stroke="#fff3c9" stroke-width="2.5" stroke-linejoin="round"/>
- <path d="M260 70V392" stroke="#3b4262" stroke-width="9" stroke-linecap="round" opacity=".55"/><path d="M257 74V388" stroke="#fff" stroke-width="2" opacity=".7"/>
- <path d="M244 120C246 160 245 300 244 410M276 120C274 160 275 300 276 410" stroke="#fff" stroke-width="1.5" opacity=".35" fill="none"/>
- <g clip-path="url(#${p}cp)"><rect x="-120" y="0" width="90" height="440" fill="url(#${p}sh)" transform="skewX(-14)"><animate attributeName="x" values="150;420;420" keyTimes="0;.45;1" dur="4.5s" repeatCount="indefinite"/></rect></g>
- <g class="runes" fill="#7a5cc0"><path d="M260 330l7 12-7 12-7-12Z"/><path d="M260 280l5 9-5 9-5-9Z"/><path d="M260 238l4 7-4 7-4-7Z"/></g>
-</g></g>
-<g transform="translate(260 0) scale(.74 1) translate(-260 0)"><path d="M260 424C228 424 186 414 146 388C128 378 124 402 142 414C186 448 230 452 260 446C290 452 334 448 378 414C396 402 392 378 374 388C334 414 292 424 260 424Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="3" stroke-linejoin="round"/>
-<path d="M170 410C200 420 232 424 250 424M350 410C320 420 288 424 270 424" stroke="#fff4c8" stroke-width="2.5" fill="none" opacity=".7"/>
-<circle cx="140" cy="402" r="9" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2"/><circle cx="380" cy="402" r="9" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2"/></g>
-<path d="M260 404L282 430L260 456L238 430Z" fill="url(#${p}gm)" stroke="#fff0b8" stroke-width="3"/>
-<path d="M234 450H286L282 470H238Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2.5"/>
-<path d="M240 470H280L275 566H245Z" fill="url(#${p}gr)" stroke="#d7b46d" stroke-width="3"/>
-<path d="M241 484L279 500M241 502L279 518M242 520L278 536M243 538L277 554" stroke="#e0b866" stroke-width="3.5" opacity=".9"/>
-<path d="M236 566H284L288 580H232Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="2.5"/>
-<path d="M260 580C226 590 224 628 260 654C296 628 294 590 260 580Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="3"/>
-<path d="M260 596L276 620L260 644L244 620Z" fill="url(#${p}gm)" stroke="#fff2c8" stroke-width="2.5"/>
-<circle cx="260" cy="430" r="5" fill="#fff" opacity=".9"/>`;
 const el=document.getElementById('intro3'),root=document.documentElement;
 const done=()=>{if(!el.isConnected)return;el.remove();root.classList.remove('introing');dispatchEvent(new Event('introdone'))};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(done,0);return}
@@ -267,16 +203,13 @@ try{history.scrollRestoration='manual'}catch(_){}
 scrollTo(0,0);root.classList.add('introing');el.onclick=done;
 el.innerHTML='<i class="vg"></i><div class="ic"><span>PORTFOLIO</span><h2>CHETAN KUMAR</h2><p>Data Analyst &nbsp;·&nbsp; SQL &nbsp;·&nbsp; Power BI &nbsp;·&nbsp; Python &nbsp;·&nbsp; Excel</p></div><div class="sw"><svg viewBox="0 0 520 700"></svg></div><i class="fl"></i><b class="rg"></b><b class="rg r2"></b><small>Tap to skip</small>';
 const W=innerWidth,H=innerHeight,$=s=>el.querySelector(s),svg=$('.sw svg'),ic=$('.ic'),fl=$('.fl'),rg=el.querySelectorAll('.rg');
-svg.innerHTML=sword('x');
+svg.innerHTML=window.swordSVG('x');
 const A=(n,k,o)=>n.animate(k,{fill:'forwards',...o});
-// 1. the sword is forged and lands upright
 A(svg,[{opacity:0,transform:'translate(38vw,-95vh) rotate(38deg) scale(.5)'},{opacity:1,transform:'translate(0,6px) rotate(-6deg) scale(1.05)',offset:.62},{opacity:1,transform:'translate(0,-3px) rotate(2deg) scale(.99)',offset:.82},{opacity:1,transform:'none'}],{duration:1300,easing:'cubic-bezier(.2,.8,.25,1)'});
-// 2. title appears, blade charges and sparks rise
 A(ic,[{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:800,delay:1100,easing:'ease-out'});
 setTimeout(()=>{if(!el.isConnected)return;const bl=svg.querySelector('.blade-light');if(bl)bl.animate([{filter:'brightness(1)'},{filter:'brightness(1.5) drop-shadow(0 0 18px #fff3c9)'}],{duration:1000,direction:'alternate',iterations:2,easing:'ease-in-out'});
  for(let i=0;i<34;i++){const p=document.createElement('i');p.className='sp';p.style.left=(46+Math.random()*8)+'%';p.style.top=(48+Math.random()*16)+'%';el.append(p);
   p.animate([{opacity:0,transform:'none'},{opacity:1,offset:.2},{opacity:0,transform:'translate('+(Math.random()-.5)*160+'px,'+(-90-Math.random()*220)+'px)'}],{duration:1300+Math.random()*700,delay:Math.random()*900,fill:'forwards'})}},1300);
-// 3. flare, shockwave, then the page opens from the sword
 setTimeout(()=>{if(!el.isConnected)return;
  A(fl,[{opacity:0,transform:'scaleY(.05)'},{opacity:1,transform:'scaleY(1)',offset:.35},{opacity:0,transform:'scaleY(1.15)'}],{duration:800,easing:'ease-out'});
  rg.forEach((r,i)=>A(r,[{opacity:1,transform:'scale(.2)'},{opacity:0,transform:'scale(8)'}],{duration:1200,delay:i*180,easing:'ease-out'}));
