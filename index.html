@@ -58,7 +58,7 @@ section{padding:90px 0;position:relative;z-index:1}h2{font:800 2.4rem/1.1 var(--
 .card:hover{translate:0 -8px;border-color:var(--v);box-shadow:0 20px 50px rgba(139,92,246,.25)}.card:hover::before{opacity:1}
 .card figure{margin:0;aspect-ratio:16/8;background:linear-gradient(135deg,#2b1d52,#120a22);position:relative;overflow:hidden}.card figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s}.card:hover img{scale:1.07}
 .card figure b{position:absolute;left:16px;top:8px;font:800 2.4rem var(--head);color:rgba(255,255,255,.9);text-shadow:0 0 24px var(--v);z-index:2}
-.card figure s{position:absolute;inset:auto 0 0 0;height:60%;display:flex;align-items:flex-end;gap:7px;padding:0 20px;text-decoration:none}.card figure s u{flex:1;height:var(--h);background:linear-gradient(var(--c),rgba(139,92,246,.2));border-radius:5px 5px 0 0;transform-origin:bottom;animation:gr2 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-.3s)}@keyframes gr2{from{transform:scaleY(.35)}}
+}
 .ci{padding:20px;position:relative}.card h3{font:700 1.25rem/1.2 var(--head);margin:0 0 8px}.card p{color:var(--mut);margin:0;font-size:.97rem}.flag{display:inline-block;background:var(--c);color:#082f35;padding:1px 10px;border-radius:99px;font-size:.78rem;font-weight:700;margin-bottom:8px}
 .card a{font-weight:600;margin-right:16px;color:var(--c)}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.sk{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg2);transition:translate .3s,border-color .3s}.sk:hover{translate:0 -6px;border-color:var(--v)}
@@ -104,6 +104,11 @@ form{border:1px solid var(--line);border-radius:22px;padding:26px;background:var
 <div class="sk rv" style="--d:.2s"><h3>Development tools</h3><ul><li>VS Code</li><li>Jupyter Notebook</li><li>Anaconda</li><li>Git &amp; GitHub</li><li>Firebase</li><li>Firestore</li><li>Tailwind CSS</li></ul></div>
 <div class="sk rv" style="--d:.3s"><h3>APIs &amp; automation</h3><ul><li>FFmpeg</li><li>YouTube Data API</li><li>Web Scraping</li><li>Data Processing</li><li>File Handling</li></ul></div></div></section>
 <section id="about"><h2 class="rv">Background</h2><p class="sub rv">I focus on practical work: take messy data, clean it, build a dashboard from it, and say what the business should do next.</p><div class="tl rv" id="tl"><div><b>Diploma in Computer Science</b><span>Govt. Polytechnic, Neemrana, Alwar · 2022 – 2025</span></div><div><b>Data analytics projects</b><span>Excel, SQL, Power BI and Python · 15 projects built</span></div><div><b>Looking for my first role</b><span>Data Analyst Intern / Junior Data Analyst</span></div></div></section>
+<section id="process"><h2 class="rv">How I work</h2><p class="sub rv">The same four steps on every project.</p><div class="ps">
+<div class="pc rv" style="--d:0s"><b>01</b><h3>Understand the question</h3><p>What decision does the business need to make? I start there, not with the data.</p></div>
+<div class="pc rv" style="--d:.08s"><b>02</b><h3>Clean the data</h3><p>Remove duplicates, fix types and blanks, and check totals using SQL, Excel or Python.</p></div>
+<div class="pc rv" style="--d:.16s"><b>03</b><h3>Analyse and visualise</h3><p>Pivot tables, DAX measures and Power BI visuals to find the pattern.</p></div>
+<div class="pc rv" style="--d:.24s"><b>04</b><h3>Share the insight</h3><p>A one-page dashboard and a clear recommendation a manager can act on.</p></div></div></section>
 <section id="contact"><h2 class="rv">Contact me</h2><p class="sub rv">I'm looking for Data Analyst Intern and Junior Data Analyst roles. Send me a message or email me directly.</p><div class="cg"><div class="cl">
 <a class="cc rv" href="tel:+919351412734"><span class="ico">☎</span><div><small>Phone / WhatsApp</small><strong>+91 93514 12734</strong></div></a>
 <a class="cc rv" href="https://wa.me/919351412734" target="_blank" rel="noopener"><span class="ico">WA</span><div><small>WhatsApp</small><strong>Chat on WhatsApp</strong></div></a>
@@ -111,6 +116,7 @@ form{border:1px solid var(--line);border-radius:22px;padding:26px;background:var
 <a class="cc rv" href="https://www.linkedin.com/in/chetan-kumar"><span class="ico">in</span><div><small>LinkedIn</small><strong>linkedin.com/in/chetan-kumar</strong></div></a>
 <a class="cc rv" href="https://github.com/chetan-93"><span class="ico">GH</span><div><small>GitHub</small><strong>github.com/chetan-93</strong></div></a></div>
 <form class="rv" id="cf"><div class="fr"><div><label for="n">Your name</label><input id="n" required placeholder="Your name"></div><div><label for="e">Your email</label><input id="e" type="email" required placeholder="you@company.com"></div></div><label for="m">Message</label><textarea id="m" required placeholder="Write your message here..."></textarea><button class="btn p" type="submit">Send message</button><p id="msg" role="status"></p></form></div></section></div></main>
+<dialog id="lb" aria-label="Project photos"><button class="lx" type="button" aria-label="Close photos">×</button><button class="pv nv" type="button" aria-label="Previous photo">‹</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button class="nx nv" type="button" aria-label="Next photo">›</button></dialog>
 <dialog id="pd" aria-label="Project details"><button class="x" type="button" aria-label="Close">×</button><div id="pdc"></div></dialog>
 <footer><div class="w">© 2026 Chetan Kumar · 16 projects (1 featured + 15) · Haryana, India</div></footer>
 <script>
@@ -137,13 +143,21 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 $('#fl').innerHTML=featuredLinks.map(l=>`<a class="btn p" href="${l[1]}" target="_blank" rel="noopener">${l[0]} →</a>`).join('');
 const pct=p=>p.unit==='x'?Math.min(p.num*20,100):p.num;
 $('#stats').innerHTML=projects.filter(p=>p.num).map((p,i)=>`<div class="st rv" style="--d:${i*.07}s"><b><span class="cnt" data-to="${p.num}">0</span>${p.unit}</b><em>${esc(p.label)}</em><div class="bar"><i data-w="${pct(p)}"></i></div></div>`).join('');
-$('#grid').innerHTML=projects.map((p,i)=>`<article class="card rv" style="--d:${(i%3)*.08}s"><figure><img src="${p.img}" alt="Screenshot of ${esc(p.name)}" loading="lazy" onerror="this.remove()"><b>${String(i+1).padStart(2,'0')}</b><s aria-hidden="true">${Array.from({length:8},(_,k)=>`<u style="--k:${k};--h:${25+(i*37+k*23)%65}%"></u>`).join('')}</s></figure><div class="ci">${p.flagship?'<span class="flag">Flagship project</span>':''}<h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><ul class="tg">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="ins"><span>Result</span>${esc(p.insight)}</div><div>${p.links.map(l=>`<a href="${l[1]}">${esc(l[0])}</a>`).join('')}</div></div></article>`).join('');
+$('#grid').innerHTML=projects.map((p,i)=>`<article class="card rv" style="--d:${(i%3)*.08}s"><figure><img src="${p.img}" alt="Screenshot of ${esc(p.name)}" loading="lazy" onerror="this.remove()"><b>${String(i+1).padStart(2,'0')}</b></figure><div class="ci">${p.flagship?'<span class="flag">Flagship project</span>':''}<h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><ul class="tg">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="ins"><span>Result</span>${esc(p.insight)}</div><div class="lk"><button class="vp" type="button" data-i="${i}" hidden>View photos</button>${p.links.map(l=>`<a href="${l[1]}"${/^https?:/.test(l[1])?' target="_blank" rel="noopener noreferrer"':''}>${esc(l[0])}</a>`).join('')}</div></div></article>`).join('');
 const F=['all','Excel','Power BI','Python','SQL','JavaScript','Firebase'],cards=[...document.querySelectorAll('.card')];let cur='all';
 $('#fs').innerHTML=F.map(f=>`<button class="fb${f==='all'?' on':''}" data-f="${f}">${f==='all'?'All':f} (${projects.filter(p=>f==='all'||p.tools.join(' ').includes(f)).length})</button>`).join('');
 function run(){const s=$('#q').value.trim().toLowerCase();let n=0;cards.forEach((c,i)=>{const p=projects[i],ok=(cur==='all'||p.tools.join(' ').includes(cur))&&[p.name,p.text,p.insight,p.tools.join(' ')].join(' ').toLowerCase().includes(s);c.style.display=ok?'':'none';if(ok){n++;c.classList.add('in');if(!reduce)c.animate([{opacity:0,scale:.9},{opacity:1,scale:1}],{duration:420,delay:n*35,fill:'backwards'})}});$('#cnt').textContent=n?`Showing ${n} of ${cards.length} projects`:'No project matches that search.'}
+const gal=[];const lb=$('#lb'),lbi=$('#lbi'),lbc=$('#lbc');let li=0;
+projects.forEach((p,i)=>{const im=new Image();im.onload=()=>{gal.push(i);gal.sort((a,b)=>a-b);const b=document.querySelector('.vp[data-i="'+i+'"]');if(b)b.hidden=false};im.src=p.img});
+function showLB(i){li=i;const k=gal.indexOf(i);lbi.src=projects[i].img;lbi.alt='Screenshot of '+projects[i].name;lbc.textContent=projects[i].name+'  ('+(k+1)+' of '+gal.length+')';lb.querySelectorAll('.nv').forEach(b=>b.hidden=gal.length<2)}
+function openLB(i){showLB(i);if(!lb.open)lb.showModal()}
+function stepLB(d){const k=gal.indexOf(li);showLB(gal[(k+d+gal.length)%gal.length])}
+document.addEventListener('click',e=>{const v=e.target.closest('.vp,[data-lb]');if(v){e.stopPropagation();if($('#pd').open)$('#pd').close();openLB(+(v.dataset.i??v.dataset.lb))}});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lx'))lb.close();else if(e.target.closest('.pv'))stepLB(-1);else if(e.target.closest('.nx'))stepLB(1)});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')stepLB(-1);if(e.key==='ArrowRight')stepLB(1)});
 const pd=$('#pd'),pdc=$('#pdc');
 cards.forEach((c,i)=>{c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Open details: '+projects[i].name);
- const open=e=>{if(e.target.closest('a'))return;const p=projects[i];pdc.innerHTML=`<p class="k">Project ${String(i+1).padStart(2,'0')} of ${projects.length}</p><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><ul class="tg">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="ins"><span>Result</span>${esc(p.insight)}</div><div class="pl">${p.links.map(l=>`<a class="btn p" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} →</a>`).join('')}</div>`;pd.showModal()};
+ const open=e=>{if(e.target.closest('a,button'))return;const p=projects[i];pdc.innerHTML=`<p class="k">Project ${String(i+1).padStart(2,'0')} of ${projects.length}</p><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><ul class="tg">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="ins"><span>Result</span>${esc(p.insight)}</div><div class="pl">${gal.includes(i)?`<button class="btn" type="button" data-lb="${i}">View photos</button>`:''}${p.links.map(l=>`<a class="btn p" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} →</a>`).join('')}</div>`;pd.showModal()};
  c.addEventListener('click',open);c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();open(e)}})});
 pd.addEventListener('click',e=>{if(e.target===pd||e.target.closest('.x'))pd.close()});
 document.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.f;run()});$('#q').oninput=run;run();
@@ -310,7 +324,7 @@ setTimeout(()=>{if(!el.isConnected)return;
 .skip{position:absolute;left:12px;top:-60px;background:#8b5cf6;color:#fff;padding:8px 14px;border-radius:8px;z-index:200;text-decoration:none}.skip:focus{top:10px}
 .stage{display:grid;place-items:center;height:clamp(480px,68vh,660px);width:min(100%,560px);border:none!important;border-radius:0!important;background:none!important;overflow:visible;cursor:default}
 .stage .halo,.stage .ring{display:none!important}
-.stage::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at var(--gx,50%) var(--gy,45%),rgba(213,166,77,.22),rgba(139,92,246,.16) 40%,transparent 68%);pointer-events:none;transition:background .2s}
+.stage::before{content:"";position:absolute;left:50%;top:50%;width:min(86%,460px);aspect-ratio:1/1;height:auto;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle closest-side at var(--gx,50%) var(--gy,50%),rgba(213,166,77,.24),rgba(139,92,246,.17) 45%,transparent 100%);pointer-events:none;transition:background .2s}
 .blade-art{transition:rotate .25s ease-out,translate .25s ease-out;height:min(62vh,520px);animation:sf 5s ease-in-out infinite,sg 2.4s ease-in-out infinite alternate!important}
 @keyframes sg{from{filter:drop-shadow(0 0 14px rgba(213,166,77,.55)) drop-shadow(0 0 40px rgba(139,92,246,.4))}to{filter:drop-shadow(0 0 30px rgba(255,230,160,.95)) drop-shadow(0 0 70px rgba(139,92,246,.75))}}
 .em{position:absolute;bottom:10%;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 2px #d5a64d;opacity:0;animation:emb var(--d) ease-out var(--w) infinite;pointer-events:none}
@@ -323,5 +337,17 @@ dialog h3{font:800 1.7rem var(--head);margin:0 0 10px}dialog .k{color:var(--v2);
 dialog .x{position:absolute;right:14px;top:10px;border:0;background:none;color:var(--ink);font-size:1.8rem;cursor:pointer}dialog .pl{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}dialog .pl .btn{padding:10px 18px}
 @media(max-width:560px){nav a.l:nth-child(2),nav a.l:nth-child(4){display:none}.stage{height:420px}.blade-art{height:min(50vh,360px)}h2{font-size:2rem}section{padding:64px 0}.hero{padding-top:12px}}
 @media print{#intro3,#orb1,#orb2,#net,#bar,#up,nav,.ball{display:none!important}body{background:#fff;color:#000}.rv{opacity:1;transform:none}}
+</style>
+<style>
+.lk{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:4px}.lk a{margin:0!important}
+.vp{font:600 .82rem var(--body);color:#1a1033;background:linear-gradient(90deg,#c4b5fd,#7dd3fc);border:0;border-radius:99px;padding:6px 14px;cursor:pointer}.vp:hover{filter:brightness(1.1)}
+#lb{width:min(1040px,95vw);max-height:92vh;padding:18px;border:1px solid var(--v);border-radius:20px;background:#0b0618;color:var(--ink);box-shadow:0 0 90px rgba(139,92,246,.45);overflow:visible}
+#lb::backdrop{background:rgba(3,2,8,.88)}#lb[open]{animation:dz .3s cubic-bezier(.3,1.4,.5,1)}
+#lb figure{margin:0;text-align:center}#lb img{max-width:100%;max-height:76vh;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#120a22}
+#lb figcaption{margin-top:10px;color:var(--mut);font-size:.95rem}
+#lb button{position:absolute;border:1px solid var(--line);background:rgba(18,10,34,.92);color:var(--ink);cursor:pointer;border-radius:50%;width:44px;height:44px;font-size:1.6rem;line-height:1}
+#lb .lx{right:-12px;top:-12px}#lb .pv{left:-14px;top:50%}#lb .nx{right:-14px;top:50%}#lb button:hover{border-color:var(--c)}
+.ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.pc{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:22px;position:relative;overflow:hidden;transition:translate .3s,border-color .3s}.pc:hover{translate:0 -6px;border-color:var(--v)}
+.pc b{font:800 2.6rem/1 var(--head);color:rgba(167,139,250,.35)}.pc h3{font:700 1.15rem var(--head);margin:8px 0}.pc p{color:var(--mut);margin:0;font-size:.95rem}
 </style>
 </body></html>
