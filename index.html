@@ -173,20 +173,20 @@ addEventListener('introdone',()=>{document.body.classList.add('go');document.que
 const links=[...document.querySelectorAll('nav a.l')],secs=links.map(a=>$(a.getAttribute('href')));
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>so.observe(s));
 const bar=$('#bar'),up=$('#up'),o1=$('#orb1'),o2=$('#orb2');
-addEventListener('scroll',()=>{const y=scrollY;bar.style.width=y/(document.documentElement.scrollHeight-innerHeight)*100+'%';up.classList.toggle('s',y>600);if(!reduce){o1.style.translate=`0 ${y*.12}px`;o2.style.translate=`0 ${-y*.1}px`}},{passive:true});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>{const y=scrollY;bar.style.transform='scaleX('+Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';up.classList.toggle('s',y>600);},{passive:true});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 if(!reduce){document.querySelectorAll('.mg').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.22+'px '+(e.clientY-r.top-r.height/2)*.3+'px'});b.addEventListener('pointerleave',()=>b.style.translate='')});
 }
 (()=>{const c=$('#net'),x=c.getContext('2d');if(reduce)return;let W,H,P=[],m={x:-999,y:-999},on=true;
- const fit=()=>{const r=c.parentElement.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height;P=Array.from({length:Math.min(70,W/16|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:(Math.random()-.5)*.5,v:(Math.random()-.5)*.5}))};fit();addEventListener('resize',fit);
+ const fit=()=>{const r=c.parentElement.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height;P=Array.from({length:Math.min(46,W/22|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:(Math.random()-.5)*.5,v:(Math.random()-.5)*.5}))};fit();addEventListener('resize',fit);
  c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});c.parentElement.addEventListener('pointerleave',()=>m.x=-999);
  new IntersectionObserver(e=>on=e[0].isIntersecting).observe(c);
  (function f(){requestAnimationFrame(f);if(!on||document.hidden)return;x.clearRect(0,0,W,H);
   for(const p of P){p.x=(p.x+p.u+W)%W;p.y=(p.y+p.v+H)%H;const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<140){p.x+=dx/d*1.2;p.y+=dy/d*1.2}x.fillStyle='rgba(216,180,254,.7)';x.fillRect(p.x,p.y,2.4,2.4)}
-  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120){x.strokeStyle='rgba(139,92,246,'+.4*(1-d/120)+')';x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<100){x.strokeStyle='rgba(139,92,246,'+.4*(1-d/100)+')';x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
   for(const p of P){const d=Math.hypot(p.x-m.x,p.y-m.y);if(d<150){x.strokeStyle='rgba(34,211,238,'+.6*(1-d/150)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke()}}})()})();
 
 (()=>{const b=$('#ball'),s=b&&b.querySelector('.blade-art');if(!s||reduce)return;
- b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.rotate=(x*14)+'deg';s.style.translate=(x*22)+'px '+(y*16)+'px';b.style.setProperty('--gx',(x+.5)*100+'%');b.style.setProperty('--gy',(y+.5)*100+'%')});
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s.style.rotate=(x*14)+'deg';s.style.translate=(x*22)+'px '+(y*16)+'px'});
  b.addEventListener('pointerleave',()=>{s.style.rotate='0deg';s.style.translate='0 0'});
  for(let i=0;i<14;i++){const e=document.createElement('i');e.className='em';e.style.cssText='left:'+(18+Math.random()*64)+'%;--d:'+(3+Math.random()*4)+'s;--w:'+(Math.random()*2.5)+'s;--x:'+((Math.random()-.5)*60)+'px';b.append(e)}})();
 const MAIL='kumarkrishan65810@gmail.com';$('#cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(MAIL);b.textContent='Copied'}catch(_){b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)};
@@ -226,7 +226,7 @@ $('#cf').onsubmit=e=>{e.preventDefault();const n=$('#n').value.trim(),em=$('#e')
  <path d="M260 14C252 60 236 120 230 200L227 424H293L290 200C284 120 268 60 260 14Z" fill="none" stroke="#fff3c9" stroke-width="2.5" stroke-linejoin="round"/>
  <path d="M260 70V392" stroke="#3b4262" stroke-width="9" stroke-linecap="round" opacity=".55"/><path d="M257 74V388" stroke="#fff" stroke-width="2" opacity=".7"/>
  <path d="M244 120C246 160 245 300 244 410M276 120C274 160 275 300 276 410" stroke="#fff" stroke-width="1.5" opacity=".35" fill="none"/>
- <g clip-path="url(#${p}cp)"><rect x="-120" y="0" width="90" height="440" fill="url(#${p}sh)" transform="skewX(-14)"><animate attributeName="x" values="150;420;420" keyTimes="0;.45;1" dur="4.5s" repeatCount="indefinite"/></rect></g>
+ 
  <g class="runes" fill="#7a5cc0"><path d="M260 330l7 12-7 12-7-12Z"/><path d="M260 280l5 9-5 9-5-9Z"/><path d="M260 238l4 7-4 7-4-7Z"/></g>
 </g></g>
 <g transform="translate(260 0) scale(.74 1) translate(-260 0)"><path d="M260 424C228 424 186 414 146 388C128 378 124 402 142 414C186 448 230 452 260 446C290 452 334 448 378 414C396 402 392 378 374 388C334 414 292 424 260 424Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="3" stroke-linejoin="round"/>
@@ -276,7 +276,7 @@ const sword=p=>`
  <path d="M260 14C252 60 236 120 230 200L227 424H293L290 200C284 120 268 60 260 14Z" fill="none" stroke="#fff3c9" stroke-width="2.5" stroke-linejoin="round"/>
  <path d="M260 70V392" stroke="#3b4262" stroke-width="9" stroke-linecap="round" opacity=".55"/><path d="M257 74V388" stroke="#fff" stroke-width="2" opacity=".7"/>
  <path d="M244 120C246 160 245 300 244 410M276 120C274 160 275 300 276 410" stroke="#fff" stroke-width="1.5" opacity=".35" fill="none"/>
- <g clip-path="url(#${p}cp)"><rect x="-120" y="0" width="90" height="440" fill="url(#${p}sh)" transform="skewX(-14)"><animate attributeName="x" values="150;420;420" keyTimes="0;.45;1" dur="4.5s" repeatCount="indefinite"/></rect></g>
+ 
  <g class="runes" fill="#7a5cc0"><path d="M260 330l7 12-7 12-7-12Z"/><path d="M260 280l5 9-5 9-5-9Z"/><path d="M260 238l4 7-4 7-4-7Z"/></g>
 </g></g>
 <g transform="translate(260 0) scale(.74 1) translate(-260 0)"><path d="M260 424C228 424 186 414 146 388C128 378 124 402 142 414C186 448 230 452 260 446C290 452 334 448 378 414C396 402 392 378 374 388C334 414 292 424 260 424Z" fill="url(#${p}gd)" stroke="#ffe9a8" stroke-width="3" stroke-linejoin="round"/>
@@ -349,5 +349,21 @@ dialog .x{position:absolute;right:14px;top:10px;border:0;background:none;color:v
 #lb .lx{right:-12px;top:-12px}#lb .pv{left:-14px;top:50%}#lb .nx{right:-14px;top:50%}#lb button:hover{border-color:var(--c)}
 .ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.pc{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:22px;position:relative;overflow:hidden;transition:translate .3s,border-color .3s}.pc:hover{translate:0 -6px;border-color:var(--v)}
 .pc b{font:800 2.6rem/1 var(--head);color:rgba(167,139,250,.35)}.pc h3{font:700 1.15rem var(--head);margin:8px 0}.pc p{color:var(--mut);margin:0;font-size:.95rem}
+</style>
+<style>
+/* PERFORMANCE: no big blurs, no animated filters, no per-frame repaints */
+#orb1,#orb2{filter:none!important;opacity:1!important;will-change:auto}
+#orb1{background:radial-gradient(closest-side,rgba(109,40,217,.32),transparent)!important}
+#orb2{background:radial-gradient(closest-side,rgba(14,116,144,.28),transparent)!important}
+nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(7,4,15,.95)!important}
+#bar{width:100%!important;transform-origin:left;transform:scaleX(0);will-change:transform}
+h1,.btn.p{animation:none!important}
+.fc::before{display:none!important}
+.blade-art{animation:sf 6s ease-in-out infinite!important;filter:drop-shadow(0 0 16px rgba(213,166,77,.55)) drop-shadow(0 0 42px rgba(139,92,246,.45))!important;will-change:transform}
+.blade-art .blade-light,.blade-art .runes{animation:none!important}
+.stage::before{animation:gp 3s ease-in-out infinite alternate;will-change:opacity}
+@keyframes gp{from{opacity:.6}to{opacity:1}}
+.card,.pc,.st,.sk,.cc{will-change:auto}
+.card:hover{box-shadow:0 14px 34px rgba(139,92,246,.22)}
 </style>
 </body></html>
