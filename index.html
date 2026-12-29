@@ -379,10 +379,10 @@ nav{background:var(--bg)!important}.mq,.pill,.kp div{background:var(--bg2)}
 </style>
 <script>
 (()=>{// bg, card, line, button, soft accent, highlight, dots, ball hue
-const T=[['#07070c','#101018','#24242f','#5b50b8','#b7b0e6','#a5a0f0','130,125,200',245],
-['#060a0b','#0e1516','#1f2c2e','#2b6f73','#a3cfd0','#6fd0d0','90,160,165',182],
-['#0a070b','#151016','#2c232e','#7a4a80','#d3b4d6','#d79ade','160,120,170',295],
-['#06090d','#0e141b','#202a37','#3a6390','#aac4e2','#7db4ee','100,140,185',212]];
+const T=[['#0a0620','#101018','#3b2a80','#7c3aed','#c4a1ff','#22e1ff','170,130,255',262],
+['#031418','#101018','#0f5e63','#0891b2','#5ff5e0','#b6ff4d','60,230,210',175],
+['#190620','#101018','#6b1f63','#db2777','#ff8ad4','#ffc13b','255,110,200',322],
+['#050c24','#101018','#1d3f91','#2563eb','#7fb2ff','#ff7a45','100,160,255',218]];
 let i=0;const set=()=>{const t=T[i],d=document.documentElement.style;['--bg','--bg2','--line','--v','--v2','--c'].forEach((k,j)=>d.setProperty(k,t[j]));window.nc=t[6];window.th=t[7]};
 set();setInterval(()=>{i=(i+1)%T.length;set()},2000)})();
 </script>
@@ -421,4 +421,20 @@ document.querySelectorAll('.st,.sk,.pc,.kp div,.tl div,.fc').forEach(box=>{
   out.querySelectorAll('.cnt,[data-to]').forEach(n=>n.textContent=n.dataset.to+(n.dataset.s||''));d.showModal()};
  box.addEventListener('click',open);box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e)}})})})();
 </script>
+<style>
+/* brighter colour: two soft glows, vivid buttons, coloured box edges */
+html #orb1,html #orb2{display:block!important;opacity:1!important}
+html #orb1{background:radial-gradient(closest-side,color-mix(in srgb,var(--v) 55%,transparent),transparent)!important}
+html #orb2{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 35%,transparent),transparent)!important}
+html h1{background-image:linear-gradient(100deg,#fff 5%,var(--v2) 45%,var(--c) 90%)}
+html .btn.p{background:linear-gradient(90deg,var(--v),#ec4899)!important}
+html .card,html .pc,html .st,html .sk,html .cc,html .fc,html .kp div{border-color:color-mix(in srgb,var(--v2) 55%,transparent)!important}
+.kp b,.st b{color:var(--c)}.role,nav a.l.on{color:var(--c)}
+dialog[open]{animation:popin .4s cubic-bezier(.2,1.6,.4,1)}@keyframes popin{from{opacity:0;transform:scale(.5)}}
+</style>
+<style>
+/* hovering a box lifts it above the others */
+html .card,html .pc,html .st,html .sk,html .cc,html .fc,html .kp div{transition:translate .25s ease,box-shadow .25s ease!important}
+html .card:hover,html .pc:hover,html .st:hover,html .sk:hover,html .cc:hover,html .fc:hover,html .kp div:hover{translate:0 -12px!important;box-shadow:0 18px 36px color-mix(in srgb,var(--v) 45%,transparent)!important;z-index:2}
+</style>
 </body></html>
