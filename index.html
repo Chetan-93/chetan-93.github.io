@@ -88,7 +88,7 @@ form{border:1px solid var(--line);border-radius:22px;padding:26px;background:var
 <p class="lead a" style="--d:.3s">I'm a data analyst in Haryana, India. I clean messy data, build dashboards in Power BI, and turn the results into decisions a business can act on.</p>
 <div class="btns a" style="--d:.4s"><a class="btn p mg" href="resume.pdf">Download resume</a><a class="btn mg" href="#work">See my work</a></div>
 <div class="kp a" style="--d:.5s"><div><b data-to="16">0</b><span>projects built</span></div><div><b data-to="10000" data-s="+">0</b><span>rows analysed</span></div><div><b>2 h → 2 min</b><span>daily reporting</span></div></div></div>
-<div class="ball a stage" style="--d:.4s" id="ball"><i class="halo"></i><i class="ring r1"></i><i class="ring r2"></i><canvas id="orbball" role="img" aria-label="Orange ball, drag to spin"></canvas><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div></div></div>
+<div class="ball a stage" style="--d:.4s" id="ball"><i class="halo"></i><i class="ring r1"></i><i class="ring r2"></i><canvas id="orbball" role="img" aria-label="Rotating orbit rings"></canvas><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div></div></div>
 <div class="mq" aria-hidden="true"><div class="tr" id="tr"></div></div>
 <div class="w"><section id="impact"><h2 class="rv">What my analysis found</h2><p class="sub rv">Real numbers from my own projects.</p><div class="stats" id="stats"></div></section>
 <section id="featured"><h2 class="rv">⭐ Featured: Business Command Center</h2><p class="sub rv">Pure Excel MIS dashboard. Sales, stock, profit and attendance on one page.</p>
@@ -180,51 +180,41 @@ if(!reduce){document.querySelectorAll('.mg').forEach(b=>{b.addEventListener('poi
   for(const p of P){p.x=(p.x+p.u+W)%W;p.y=(p.y+p.v+H)%H;const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<140){p.x+=dx/d*1.2;p.y+=dy/d*1.2}x.fillStyle='rgba(216,180,254,.7)';x.fillRect(p.x,p.y,2.4,2.4)}
   for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<100){x.strokeStyle='rgba('+(window.nc||'139,92,246')+','+.4*(1-d/100)+')';x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}})()})();
 
-(()=>{const b=$('#ball'),c=$('#orbball'),x=c.getContext('2d'),N=700;
- const pts=[...Array(N)].map((_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]});
- let ry=0,rx=.3,drag=null,seen=true,t=0,last=0,hue=25;
- c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
- c.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
- c.onpointerup=c.onpointercancel=()=>drag=null;
+(()=>{const c=$('#orbball'),x=c.getContext('2d'),ease=v=>v*v*(3-2*v);
+ // 9 s cycle [second, speed]: normal, fast, slow, normal (never stops)
+ const K=[[0,1.5],[2.4,1.5],[4.2,7],[6.5,.8],[7.5,.8],[9,1.5]];
+ let t=0,last=0,sp=0,seen=true;
+ let prev=0;const snake={n:0,q:0,run:0},trail=[];
  new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(c);
  (function draw(now){requestAnimationFrame(draw);const dt=Math.min(now-last||16,50)/1000;last=now;if(!seen)return;
-  const s=c.clientWidth,d=Math.min(devicePixelRatio||1,2);
+  const s=c.clientWidth,d=Math.min(devicePixelRatio||1,innerWidth<700?1.5:2);
   if(c.width!==Math.round(s*d))c.width=c.height=Math.round(s*d);
-  x.setTransform(d,0,0,d,0,0);
-  x.clearRect(0,0,s,s);
-  if(!reduce)t+=dt;
-  const wave=(1-Math.cos(t*1.3))/2; // 0 -> 1 -> 0, about every 5 seconds
-  if(!drag&&!reduce)ry+=dt*.35; // normal spin
-  hue=(245+t*70)%360;
-  // 7s loop: ball, shrink to a point, hop along a line, expand
-  const m=t%7,ease=v=>v*v*(3-2*v),ly=s*.78;
-  const k=m<3?1:m<3.8?1-ease((m-3)/.8):m<6.2?0:ease((m-6.2)/.8);
-  let bx=s/2,by=s/2,sq=0; // sq = squash on landing
-  if(m>=3.8&&m<6.2){const u=(m-3.8)/2.4;
-   x.globalAlpha=Math.min(1,u*8,(1-u)*8);x.strokeStyle=`hsl(${hue} 70% 65%)`;x.lineWidth=2;const w=s*.3*ease(Math.min(1,u/.15));x.beginPath();x.moveTo(s/2-w,ly);x.lineTo(s/2+w,ly);x.stroke();
-   if(u<.15){const v=ease(u/.15);bx=s*(.5-.28*v);by=s/2+(ly-s/2)*v}
-   else if(u<.85){const v=(u-.15)/.7;bx=s*(.22+.56*v);by=ly-Math.abs(Math.sin(v*3*Math.PI))*s*.18;sq=Math.max(0,1-Math.abs(Math.sin(v*3*Math.PI))*4);
-    for(let j=0;j<=2;j++){const age=v-j/3;if(age>0&&age<.3){x.globalAlpha=1-age/.3;x.beginPath();x.ellipse(s*(.22+.56*j/3),ly,4+age*s*.3,2+age*s*.07,0,0,7);x.stroke()}}}
-   else{const v=ease((u-.85)/.15);bx=s*(.78-.28*v);by=ly+(s/2-ly)*v}}
-  const R=s*.34*k;
-  // soft core light, which becomes the point
-  // sun core: hot centre, orange rim, breathing corona
-  const SR=Math.max(7,R*.23),CR=SR*(2+.15*Math.sin(t*2.3));
-  x.save();x.translate(bx,by);x.scale(1+.6*sq,1-.45*sq);x.globalAlpha=1;
-  const halo=x.createRadialGradient(0,0,SR*.8,0,0,CR);
-  halo.addColorStop(0,'rgba(255,150,30,.6)');halo.addColorStop(1,'rgba(255,90,0,0)');
-  x.fillStyle=halo;x.beginPath();x.arc(0,0,CR,0,7);x.fill();
-  const sun=x.createRadialGradient(0,0,0,0,0,SR);
-  sun.addColorStop(0,'#fff7c2');sun.addColorStop(.45,'#ffc933');sun.addColorStop(.85,'#ff8a00');sun.addColorStop(1,'#e2540a');
-  x.fillStyle=sun;x.beginPath();x.arc(0,0,SR,0,7);x.fill();
-  // slow moving sun spots
-  x.fillStyle='rgba(255,100,0,.35)';for(let i=0;i<6;i++){const a=t*.5+i*1.9,d=SR*(.25+.1*i);x.beginPath();x.arc(Math.cos(a)*d,Math.sin(a*.8+i)*d*.7,SR*.12,0,7);x.fill()}
-  x.restore();
-  if(k>.02)for(const[p,q,z]of pts){const X=p*Math.cos(ry)+z*Math.sin(ry),Z=z*Math.cos(ry)-p*Math.sin(ry),Y=q*Math.cos(rx)-Z*Math.sin(rx),D=q*Math.sin(rx)+Z*Math.cos(rx);
-   x.globalAlpha=(.25+.37*(D+1))*Math.min(1,k*3);x.fillStyle=`hsl(${(hue+q*30+360)%360} 95% ${D>.5?74:58}%)`;x.beginPath();x.arc(bx+X*R,by+Y*R,(1.2+(D+1)*1.1)*(.35+.65*k),0,7);x.fill()}
- })(0);
- if(reduce)return;
- for(let i=0;i<14;i++){const e=document.createElement('i');e.className='em';e.style.cssText='left:'+(18+Math.random()*64)+'%;--d:'+(3+Math.random()*4)+'s;--w:'+(Math.random()*2.5)+'s;--x:'+((Math.random()-.5)*60)+'px';b.append(e)}})();
+  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s,s);
+  if(!reduce){t+=dt;const m=t%9,j=K.findIndex(k=>k[0]>m),[t0,v0]=K[j-1],[t1,v1]=K[j];sp+=dt*(v0+(v1-v0)*ease((m-t0)/(t1-t0)))}
+  const h=window.th??265,o=s/2;
+  const g=x.createRadialGradient(o,o,0,o,o,14);g.addColorStop(0,'#fff7c2');g.addColorStop(.4,'#ff9a1f');g.addColorStop(1,'rgba(255,90,0,0)');
+  x.globalAlpha=1;x.fillStyle=g;x.beginPath();x.arc(o,o,14,0,7);x.fill();
+  const T=[-.5,.5,1.57],a=s*.47,b=s*.15;
+  const at=(n,q)=>{const r=T[n]+sp*.6,px=a*Math.cos(q),py=b*Math.sin(q);return[o+px*Math.cos(r)-py*Math.sin(r),o+px*Math.sin(r)+py*Math.cos(r)]};
+  T.forEach((base,n)=>{x.globalAlpha=.45;x.strokeStyle=`hsl(${h} 80% 65%)`;x.lineWidth=1;x.beginPath();x.ellipse(o,o,a,b,base+sp*.6,0,7);x.stroke()});
+  // snake: moves along a ring and changes to the next one where the two rings cross
+  if(!reduce){let move=(sp-prev)*2.2;prev=sp;
+   while(move>0){const step=Math.min(move,.05);move-=step;
+    const next=(snake.n+1)%3,d=(T[next]-T[snake.n])/2,cross=Math.atan2(a*Math.sin(d),b*Math.cos(d));
+    const before=Math.floor((snake.q-cross)/Math.PI),after=Math.floor((snake.q+step-cross)/Math.PI);
+    snake.q+=step;snake.run+=step;
+    if(after>before&&snake.run>4){snake.q=-cross+after*Math.PI+(snake.q-cross-after*Math.PI);snake.n=next;snake.run=0}
+    trail.unshift([snake.n,snake.q]);if(trail.length>52)trail.pop()}}
+  x.globalAlpha=1;
+  for(let k=trail.length-1;k>=0;k--){const[px,py]=at(...trail[k]),f=1-k/trail.length;
+   x.fillStyle=`hsl(${h} 90% ${k%8<4?68:52}%)`;x.beginPath();x.arc(px,py,1.2+f*5,0,7);x.fill()}
+  if(trail.length>1){const[hx,hy]=at(...trail[0]),[nx,ny]=at(...trail[1]),dir=Math.atan2(hy-ny,hx-nx);
+   x.save();x.translate(hx,hy);x.rotate(dir);
+   x.fillStyle=`hsl(${h} 95% 76%)`;x.beginPath();x.ellipse(2,0,9,6.5,0,0,7);x.fill();
+   x.fillStyle='#000';for(const e of[-3,3]){x.beginPath();x.arc(5,e,1.5,0,7);x.fill()}
+   if(t%1.4<.35){x.strokeStyle='#ff4d6d';x.lineWidth=1.5;x.beginPath();x.moveTo(11,0);x.lineTo(17,0);x.lineTo(21,-3);x.moveTo(17,0);x.lineTo(21,3);x.stroke()}
+   x.restore()}
+ })(0)})();
 const MAIL='kumarkrishan65810@gmail.com';$('#cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(MAIL);b.textContent='Copied'}catch(_){b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)};
 $('#cf').onsubmit=e=>{e.preventDefault();const n=$('#n').value.trim(),em=$('#e').value.trim(),m=$('#m').value.trim();location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\nFrom: '+n+' ('+em+')');$('#msg').textContent='Opening your email app. Press send there to deliver your message.'};
 $('#wa').onclick=()=>{if(!$('#cf').reportValidity())return;open('https://wa.me/919351412734?text='+encodeURIComponent($('#m').value.trim()+'\n\nFrom: '+$('#n').value.trim()+' ('+$('#e').value.trim()+')'),'_blank','noopener')};
@@ -437,4 +427,6 @@ dialog[open]{animation:popin .4s cubic-bezier(.2,1.6,.4,1)}@keyframes popin{from
 html .card,html .pc,html .st,html .sk,html .cc,html .fc,html .kp div{transition:translate .25s ease,box-shadow .25s ease!important}
 html .card:hover,html .pc:hover,html .st:hover,html .sk:hover,html .cc:hover,html .fc:hover,html .kp div:hover{translate:0 -12px!important;box-shadow:0 18px 36px color-mix(in srgb,var(--v) 45%,transparent)!important;z-index:2}
 </style>
+<style>.stage .halo,.stage .ring{display:none!important}html .stage{background:none!important;border:0!important;box-shadow:none!important}html #orbball{display:block;margin:0 auto;cursor:default}</style>
+<style>:root{--bg:#000!important;--bg2:#08080a!important}html,html body{background:#000!important}html #orb1,html #orb2{display:none!important}html body nav{background:#000!important}</style>
 </body></html>
